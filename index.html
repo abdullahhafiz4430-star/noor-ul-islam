@@ -131,56 +131,134 @@ font-size:12px;
 color:var(--g);
 gap:6px
 }
-/* 14 🟩 END: تاریخ کا ڈیزائن */
 
-/* 15 🟩 START: خوش آمدید کا ڈیزائن */
-.welcome{
-background:linear-gradient(110deg,#064631,#0b7650);
-border:1px solid #d4b45e;
-border-radius:17px;
-color:white;
-padding:14px;
-text-align:center;
-margin-bottom:14px
-}
-.welcome h2{font-size:19px;margin:0 0 3px}
-.welcome p{font-size:11px;margin:0;color:#f3e9c9}
-/* 15 🟩 END: خوش آمدید کا ڈیزائن */
+<!-- 14 تا 23 🟩 START: ہوم، قرآن، حدیث، ذکر، تعلیم، شاپنگ اور مزید صفحات -->
+<main>
 
-/* 16 🟩 START: چار اضافی شارٹ کٹ بکس کی اسٹائلنگ ختم */
-.grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px;
-margin-bottom:14px
-}
-/* 16 🟩 END */
+<!-- 14 🟩 START: ہوم پیج -->
+<section class="page active" data-page="home">
 
-/* 17 🟩 START: آیت، حدیث اور پیغام کے کارڈ */
-.em{font-size:25px}
-.card{
-background:#fffdf8;
-border:1px solid var(--line);
-border-radius:16px;
-padding:14px;
-margin:0 0 12px
-}
-.card h3{color:var(--g);font-size:16px;margin:0 0 8px}
-.arabic{font-size:25px;line-height:1.9;text-align:center;color:var(--deep)}
-.translation{text-align:center;font-size:13px;line-height:2}
-.tag{display:inline-block;background:#edf3e9;color:var(--g);border-radius:20px;padding:3px 10px;font-size:10px}
-/* 17 🟩 END */
+ <div class="date">
+  <span data-date="greg">آج کی تاریخ</span>
+  <span data-date="hijri">اسلامی تاریخ</span>
+ </div>
 
-/* 18 تا 23 🟩 START: ان حصوں کا الگ CSS اس کوڈ میں موجود نہیں */
+ <div class="welcome">
+  <h2>السلام علیکم ورحمۃ اللہ</h2>
+  <p>نور الاسلام میں آپ کا خیر مقدم ہے</p>
+ </div>
 
-/* 18 🟩 قرآن سیکشن */
-/* 19 🟩 حدیث سیکشن */
-/* 20 🟩 اذکار سیکشن */
-/* 21 🟩 تعلیم سیکشن */
-/* 22 🟩 شاپنگ سیکشن */
-/* 23 🟩 مزید سہولیات سیکشن */
+<!-- 16 🟩 START: چار اضافی شارٹ کٹ بکس ختم کر دیے گئے -->
+<!-- 16 🟩 END -->
 
-/* 18 تا 23 🟩 END */
+ <div class="card">
+  <h3>آج کی قرآنی آیت</h3>
+  <div class="arabic">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+  <div class="translation">شروع اللہ کے نام سے جو نہایت مہربان، بے حد رحم فرمانے والا ہے۔</div>
+  <span class="tag">سورۃ الفاتحہ: 1</span>
+ </div>
+
+ <div class="card">
+  <h3>آج کی حدیث</h3>
+  <p class="muted">مستند حدیث کا مکمل متن اور حوالہ ڈیٹا منسلک ہونے کے بعد یہاں دکھایا جائے گا۔</p>
+  <span class="tag">حدیث ڈیٹا شامل کرنا باقی ہے</span>
+ </div>
+
+ <div class="card">
+  <h3>آج کا اسلامی پیغام</h3>
+  <p>اپنے دن کا آغاز اللہ تعالیٰ کے ذکر اور اچھی نیت سے کریں۔</p>
+ </div>
+
+</section>
+<!-- 14 🟩 END: ہوم پیج -->
+
+
+<!-- 18 🟩 START: قرآن سیکشن -->
+<section class="page" data-page="quran">
+ <h2 class="section-title">قرآن مجید</h2>
+ <div class="grid">
+  <button class="tile" data-toggle="qread"><span class="em">📖</span><strong>قرآن مجید پڑھیں</strong></button>
+  <button class="tile" data-toggle="qtrans"><span class="em">🌙</span><strong>ترجمہ منتخب کریں</strong></button>
+ </div>
+
+ <div class="card hidden" data-panel="qread">
+  <h3>مصحف کی لائنیں منتخب کریں</h3>
+  <div class="grid" id="lineOptions"></div>
+  <p class="notice" id="lineMessage">اصل صفحات اور تجویدی رنگ مستند ماخذ سے شامل کرنا باقی ہیں۔</p>
+ </div>
+
+ <div class="card hidden" data-panel="qtrans">
+  <h3>ترجمے کی زبان</h3>
+  <select class="field">
+   <option>اردو</option>
+   <option>پشتو</option>
+   <option>العربية</option>
+   <option>English</option>
+  </select>
+  <p class="notice">مستند تراجم کا ڈیٹا منسلک کرنا باقی ہے۔</p>
+ </div>
+</section>
+<!-- 18 🟩 END: قرآن سیکشن -->
+
+
+<!-- 19 🟩 START: حدیث سیکشن -->
+<section class="page" data-page="hadith">
+ <h2 class="section-title">حدیث کی کتب</h2>
+ <input class="field" id="bookSearch" placeholder="کتاب تلاش کریں">
+ <div class="grid" id="bookList"></div>
+ <p class="notice">اصل حدیث متن، ابواب اور حوالہ جات کا ڈیٹا شامل کرنا باقی ہے۔</p>
+</section>
+<!-- 19 🟩 END: حدیث سیکشن -->
+
+
+<!-- 20 🟩 START: اذکار سیکشن -->
+<section class="page" data-page="azkar">
+ <h2 class="section-title">اذکار و دعائیں</h2>
+ <div class="grid" id="azkarList"></div>
+ <div class="card" style="text-align:center">
+  <h3>ڈیجیٹل تسبیح</h3>
+  <div id="count" style="font-size:38px;color:var(--g)">0</div>
+  <button class="action" id="tasbeeh">تسبیح کریں</button>
+  <button class="action" id="reset">دوبارہ شروع</button>
+ </div>
+</section>
+<!-- 20 🟩 END: اذکار سیکشن -->
+
+
+<!-- 21 🟩 START: تعلیم سیکشن -->
+<section class="page" data-page="education">
+ <div class="welcome">
+  <h2>النور آن لائن ٹیچنگ سینٹر</h2>
+  <p>قرآن مجید کی آن لائن تعلیم</p>
+ </div>
+ <h3 class="section-title">ہمارے کورسز</h3>
+ <div class="grid" id="courses"></div>
+</section>
+<!-- 21 🟩 END: تعلیم سیکشن -->
+
+
+<!-- 22 🟩 START: شاپنگ سیکشن -->
+<section class="page" data-page="shopping">
+ <h2 class="section-title">النور شاپنگ سینٹر</h2>
+ <p class="notice">یہ ابتدائی ڈیزائن ہے۔ مصنوعات اور مشترکہ آن لائن آرڈر سسٹم بعد میں منسلک ہوگا۔</p>
+ <div class="grid">
+  <div class="tile"><span class="em">🛍️</span><strong>مصنوعات جلد شامل ہوں گی</strong></div>
+  <div class="tile"><span class="em">📦</span><strong>آرڈر کی سہولت بعد میں</strong></div>
+ </div>
+</section>
+<!-- 22 🟩 END: شاپنگ سیکشن -->
+
+
+<!-- 23 🟩 START: مزید سہولیات سیکشن -->
+<section class="page" data-page="more">
+ <h2 class="section-title">مزید سہولیات</h2>
+ <div class="grid" id="moreList"></div>
+</section>
+<!-- 23 🟩 END: مزید سہولیات سیکشن -->
+
+</main>
+<!-- 14 تا 23 🟩 END: تمام مرکزی صفحات -->
+
 
 /* مشترکہ ڈیزائن */
 .section-title{font-size:20px;color:var(--g);margin:7px 0 10px}
