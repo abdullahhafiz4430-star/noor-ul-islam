@@ -109,23 +109,126 @@ header{position:relative;isolation:isolate;overflow:hidden;background:linear-gra
 .info-slide{position:absolute;inset:4px 8px;display:flex;align-items:center;justify-content:center;border:1px solid var(--gold);border-radius:7px;background:linear-gradient(145deg,#fffdf7,#f1e7c8);color:var(--g);font-size:12px;text-align:center;padding:4px 8px;white-space:nowrap;opacity:0;transform:translateX(35px);transition:opacity .5s,transform .5s}
 .info-slide.active{opacity:1;transform:translateX(0);z-index:2}
 
+
 /* 14 تا 23 🟩 START: تمام مرکزی صفحات اور ان کے ڈیزائن */
-main{padding:15px 13px}.page{display:none;animation:fade .2s ease}.page.active{display:block}
+
+/* 14 🟩 START: تاریخ کا ڈیزائن */
+main{padding:15px 13px}
+.page{display:none;animation:fade .2s ease}
+.page.active{display:block}
 @keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
-.date{display:flex;justify-content:space-around;align-items:center;background:#fffdf6;border:1px solid var(--line);border-radius:15px;padding:9px;margin-bottom:13px;font-size:12px;color:var(--g);gap:6px}
-.welcome{background:linear-gradient(110deg,#064631,#0b7650);border:1px solid #d4b45e;border-radius:17px;color:white;padding:14px;text-align:center;margin-bottom:14px}
-.welcome h2{font-size:19px;margin:0 0 3px}.welcome p{font-size:11px;margin:0;color:#f3e9c9}
-.quick,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.quick button{min-height:86px;border:1px solid #d9c78e;border-radius:15px;background:linear-gradient(145deg,#fffef9,#f5edcf);color:var(--g);display:flex;align-items:center;justify-content:center;gap:8px;padding:10px}
-.em{font-size:25px}.card{background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
-.card h3{color:var(--g);font-size:16px;margin:0 0 8px}.arabic{font-size:25px;line-height:1.9;text-align:center;color:var(--deep)}
-.translation{text-align:center;font-size:13px;line-height:2}.tag{display:inline-block;background:#edf3e9;color:var(--g);border-radius:20px;padding:3px 10px;font-size:10px}
-.section-title{font-size:20px;color:var(--g);margin:7px 0 10px}.muted{font-size:12px;color:#718078}
-.tile{border:1px solid var(--line);border-radius:14px;background:white;color:var(--g);min-height:90px;padding:12px 8px;box-shadow:0 4px 12px #173d2b12}
-.tile strong{font-size:13px;display:block}.field{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:14px serif;margin:6px 0}
-.action{border:0;border-radius:10px;background:var(--g);color:white;padding:8px 14px;font-size:12px}
-.notice{background:#fff8e7;border:1px solid #ead9a9;padding:10px;border-radius:10px;font-size:12px;line-height:2}
+
+.date{
+display:flex;
+justify-content:space-around;
+align-items:center;
+background:#fffdf6;
+border:1px solid var(--line);
+border-radius:15px;
+padding:9px;
+margin-bottom:13px;
+font-size:12px;
+color:var(--g);
+gap:6px
+}
+/* 14 🟩 END: تاریخ کا ڈیزائن */
+
+/* 15 🟩 START: خوش آمدید کا ڈیزائن */
+.welcome{
+background:linear-gradient(110deg,#064631,#0b7650);
+border:1px solid #d4b45e;
+border-radius:17px;
+color:white;
+padding:14px;
+text-align:center;
+margin-bottom:14px
+}
+.welcome h2{font-size:19px;margin:0 0 3px}
+.welcome p{font-size:11px;margin:0;color:#f3e9c9}
+/* 15 🟩 END: خوش آمدید کا ڈیزائن */
+
+/* 16 🟩 START: چار اضافی شارٹ کٹ بکس کی اسٹائلنگ ختم */
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+margin-bottom:14px
+}
+/* 16 🟩 END */
+
+/* 17 🟩 START: آیت، حدیث اور پیغام کے کارڈ */
+.em{font-size:25px}
+.card{
+background:#fffdf8;
+border:1px solid var(--line);
+border-radius:16px;
+padding:14px;
+margin:0 0 12px
+}
+.card h3{color:var(--g);font-size:16px;margin:0 0 8px}
+.arabic{font-size:25px;line-height:1.9;text-align:center;color:var(--deep)}
+.translation{text-align:center;font-size:13px;line-height:2}
+.tag{display:inline-block;background:#edf3e9;color:var(--g);border-radius:20px;padding:3px 10px;font-size:10px}
+/* 17 🟩 END */
+
+/* 18 تا 23 🟩 START: ان حصوں کا الگ CSS اس کوڈ میں موجود نہیں */
+
+/* 18 🟩 قرآن سیکشن */
+/* 19 🟩 حدیث سیکشن */
+/* 20 🟩 اذکار سیکشن */
+/* 21 🟩 تعلیم سیکشن */
+/* 22 🟩 شاپنگ سیکشن */
+/* 23 🟩 مزید سہولیات سیکشن */
+
+/* 18 تا 23 🟩 END */
+
+/* مشترکہ ڈیزائن */
+.section-title{font-size:20px;color:var(--g);margin:7px 0 10px}
+.muted{font-size:12px;color:#718078}
+
+.tile{
+border:1px solid var(--line);
+border-radius:14px;
+background:white;
+color:var(--g);
+min-height:90px;
+padding:12px 8px;
+box-shadow:0 4px 12px #173d2b12
+}
+.tile strong{font-size:13px;display:block}
+
+.field{
+width:100%;
+padding:10px;
+border:1px solid var(--line);
+border-radius:10px;
+background:#fff;
+font:14px serif;
+margin:6px 0
+}
+
+.action{
+border:0;
+border-radius:10px;
+background:var(--g);
+color:white;
+padding:8px 14px;
+font-size:12px
+}
+
+.notice{
+background:#fff8e7;
+border:1px solid #ead9a9;
+padding:10px;
+border-radius:10px;
+font-size:12px;
+line-height:2
+}
+
 .hidden{display:none!important}
+
+/* 14 تا 23 🟩 END: تمام مرکزی صفحات اور ان کے ڈیزائن */
+
 
 
 /* 24 🟪 START: نیچے کے سات نیویگیشن بٹن — فکسڈ */
