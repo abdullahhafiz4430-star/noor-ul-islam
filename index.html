@@ -127,12 +127,73 @@ main{padding:15px 13px}.page{display:none;animation:fade .2s ease}.page.active{d
 .notice{background:#fff8e7;border:1px solid #ead9a9;padding:10px;border-radius:10px;font-size:12px;line-height:2}
 .hidden{display:none!important}
 
-/* 24 🟪 START: نیچے کے سات نیویگیشن بٹن */
-.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(900px,100%);z-index:20;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;direction:rtl;background:#fffdf8;border-top:1px solid var(--line);box-shadow:0 -6px 22px #173d2b18;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}
-.nav-btn{min-width:0;border:0;background:transparent;color:#718078;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;font-size:10px;white-space:nowrap}
-.nav-btn .ico{font-size:20px;line-height:1.2}.nav-btn.selected{background:#eaf2e9;color:var(--g);font-weight:bold;transform:translateY(-5px)}
-.nav-btn.home-nav{border:2px solid var(--gold);background:var(--g);color:white;min-height:57px;transform:translateY(-5px);border-radius:15px 15px 12px 12px}
-.nav-btn.home-nav.selected{background:var(--deep);transform:translateY(-8px)}
+
+/* 24 🟪 START: نیچے کے سات نیویگیشن بٹن — فکسڈ */
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  margin:0 auto;
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  z-index:1000;
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  align-items:center;
+  direction:rtl;
+  background:#fffdf8;
+  border-top:1px solid var(--line);
+  box-shadow:0 -6px 22px #173d2b18;
+  padding:6px 2px calc(6px + env(safe-area-inset-bottom));
+}
+
+.nav-btn{
+  width:100%;
+  min-width:0;
+  border:0;
+  background:transparent;
+  color:#718078;
+  border-radius:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  padding:7px 0;
+  font-size:clamp(8px,2.5vw,10px);
+  white-space:nowrap;
+  transform:none;
+}
+
+.nav-btn .ico{
+  font-size:20px;
+  line-height:1.2;
+}
+
+.nav-btn.selected{
+  background:#eaf2e9;
+  color:var(--g);
+  font-weight:bold;
+  transform:none;
+}
+
+.nav-btn.home-nav{
+  border:2px solid var(--gold);
+  background:var(--g);
+  color:white;
+  min-height:55px;
+  transform:none;
+  border-radius:13px;
+}
+
+.nav-btn.home-nav.selected{
+  background:var(--deep);
+  transform:none;
+}
+/* 24 🟪 END: نیچے کے سات نیویگیشن بٹن — فکسڈ */
+
 
 /* 25 🟪 START: سائیڈ مینیو / ڈراور */
 .drawer-back{display:none;position:fixed;inset:0;background:#0007;z-index:30}.drawer-back.open{display:block}
