@@ -270,29 +270,298 @@ line-height:2
 <!-- 13 🟨 END: پانچ معلوماتی باکسز کا HTML -->
 
 <!-- 14 تا 23 🟩 START: ہوم، قرآن، حدیث، ذکر، تعلیم، شاپنگ اور مزید صفحات -->
+
 <main>
+
+<style>
+.noor-daily-cards{display:flex;flex-direction:column;gap:14px;padding:10px;direction:rtl}
+.noor-card{background:#fffaf0;border:2px solid #c9a34a;border-radius:16px;padding:12px;text-align:center;position:relative;color:#174d32;box-sizing:border-box}
+.noor-card-head{width:84%;margin:0 auto 12px;min-height:38px;background:#075b35;border:3px solid #c9a34a;border-radius:25px;color:white;display:flex;align-items:center;justify-content:center;position:relative;padding:5px 32px;box-sizing:border-box;font-size:16px;font-weight:bold}
+.noor-heart{position:absolute;left:10px;width:23px;height:23px;cursor:pointer}
+.noor-heart svg{width:100%;height:100%;fill:none;stroke:white;stroke-width:2}
+.noor-heart.liked svg{fill:#ff2020;stroke:#ff2020}
+.noor-card h3{margin:8px 0;font-size:17px;color:#075b35}
+.noor-card p{margin:12px 4px;color:#333;font-size:15px;line-height:1.8}
+.noor-actions{display:flex;justify-content:flex-start;align-items:center;gap:8px;margin-top:8px;position:relative;direction:rtl;width:100%}
+.noor-actions>button{flex:0 0 17px;width:17px;height:17px;padding:0;border:none;background:transparent;color:#075b35;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.noor-actions svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.noor-menu{display:none;position:absolute;bottom:24px;right:0;z-index:20;background:#171717;border-radius:8px;min-width:135px;padding:4px 0;box-shadow:0 3px 12px #0005}
+.noor-menu.open{display:block}
+.noor-menu button{display:block;width:100%;border:0;background:none;color:white;font-size:13px;text-align:right;padding:8px 10px;cursor:pointer}
+</style>
+
+<!-- ہوم پیج -->
 <section class="page active" data-page="home">
- <div class="date"><span data-date="greg">آج کی تاریخ</span><span data-date="hijri">اسلامی تاریخ</span></div>
- <div class="welcome"><h2>السلام علیکم ورحمۃ اللہ</h2><p>نور الاسلام میں آپ کا خیر مقدم ہے</p></div>
- 
- <div class="card"><h3>آج کی قرآنی آیت</h3><div class="arabic">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div><div class="translation">شروع اللہ کے نام سے جو نہایت مہربان، بے حد رحم فرمانے والا ہے۔</div><span class="tag">سورۃ الفاتحہ: 1</span></div>
- <div class="card"><h3>آج کی حدیث</h3><p class="muted">مستند حدیث کا مکمل متن اور حوالہ ڈیٹا منسلک ہونے کے بعد یہاں دکھایا جائے گا۔</p><span class="tag">حدیث ڈیٹا شامل کرنا باقی ہے</span></div>
- <div class="card"><h3>آج کا اسلامی پیغام</h3><p>اپنے دن کا آغاز اللہ تعالیٰ کے ذکر اور اچھی نیت سے کریں۔</p></div>
+
+ <div class="date">
+  <span data-date="greg">آج کی تاریخ</span>
+  <span data-date="hijri">اسلامی تاریخ</span>
+ </div>
+
+ <div class="welcome">
+  <h2>السلام علیکم ورحمۃ اللہ</h2>
+  <p>نور الاسلام میں آپ کا خیر مقدم ہے</p>
+ </div>
+
+ <section class="noor-daily-cards">
+
+  <!-- پہلا ڈبہ: آیت -->
+  <div class="noor-card">
+   <div class="noor-card-head">
+    <span class="noor-heart" onclick="noorLike(this)">
+     <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+    </span>
+    آج کی آیت مبارکہ
+   </div>
+   <h3>قرآن مجید</h3>
+   <p>یہاں آج کی آیت مبارکہ کا متن آئے گا۔</p>
+   <div class="noor-actions">
+    <button onclick="noorMenu(this)" aria-label="تین ڈاٹ"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
+    <button onclick="noorShare(this)" aria-label="شیئر"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7 15.3 6.3M8.7 13.3l6.6 4.4"/></svg></button>
+    <button onclick="noorDownload(this)" aria-label="ڈاؤن لوڈ"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg></button>
+    <button onclick="noorCopy(this)" aria-label="کاپی"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg></button>
+    <div class="noor-menu">
+     <button onclick="noorWhatsApp(this)">واٹس ایپ اسٹیٹس</button>
+     <button onclick="noorShare(this)">شیئر</button>
+     <button onclick="noorDownload(this)">ڈاؤن لوڈ</button>
+     <button onclick="noorCopy(this)">کاپی</button>
+    </div>
+   </div>
+  </div>
+
+  <!-- دوسرا ڈبہ: حدیث -->
+  <div class="noor-card">
+   <div class="noor-card-head">
+    <span class="noor-heart" onclick="noorLike(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span>
+    آج کی حدیث مبارکہ
+   </div>
+   <h3>حدیث مبارک</h3>
+   <p>یہاں حدیث کا متن آئے گا۔</p>
+   <div class="noor-actions">
+    <button onclick="noorMenu(this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
+    <button onclick="noorShare(this)"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7 15.3 6.3M8.7 13.3l6.6 4.4"/></svg></button>
+    <button onclick="noorDownload(this)"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg></button>
+    <button onclick="noorCopy(this)"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg></button>
+    <div class="noor-menu">
+     <button onclick="noorWhatsApp(this)">واٹس ایپ اسٹیٹس</button>
+     <button onclick="noorShare(this)">شیئر</button>
+     <button onclick="noorDownload(this)">ڈاؤن لوڈ</button>
+     <button onclick="noorCopy(this)">کاپی</button>
+    </div>
+   </div>
+  </div>
+
+  <!-- تیسرا ڈبہ: اسٹیٹس -->
+  <div class="noor-card">
+   <div class="noor-card-head">
+    <span class="noor-heart" onclick="noorLike(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span>
+    آج کا اسلامک سٹیٹس
+   </div>
+   <h3>اسلامک اسٹیٹس</h3>
+   <p>یہاں آج کا اسلامی اسٹیٹس آئے گا۔</p>
+   <div class="noor-actions">
+    <button onclick="noorMenu(this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
+    <button onclick="noorShare(this)"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7 15.3 6.3M8.7 13.3l6.6 4.4"/></svg></button>
+    <button onclick="noorDownload(this)"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg></button>
+    <button onclick="noorCopy(this)"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg></button>
+    <div class="noor-menu">
+     <button onclick="noorWhatsApp(this)">واٹس ایپ اسٹیٹس</button>
+     <button onclick="noorShare(this)">شیئر</button>
+     <button onclick="noorDownload(this)">ڈاؤن لوڈ</button>
+     <button onclick="noorCopy(this)">کاپی</button>
+    </div>
+   </div>
+  </div>
+
+  <!-- چوتھا ڈبہ: سوال -->
+  <div class="noor-card">
+   <div class="noor-card-head">
+    <span class="noor-heart" onclick="noorLike(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span>
+    آج کا اسلامی سوال
+   </div>
+   <h3>اسلامی سوال</h3>
+   <p>یہاں آج کا اسلامی سوال آئے گا۔</p>
+   <div class="noor-actions">
+    <button onclick="noorMenu(this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
+    <button onclick="noorShare(this)"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7 15.3 6.3M8.7 13.3l6.6 4.4"/></svg></button>
+    <button onclick="noorDownload(this)"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg></button>
+    <button onclick="noorCopy(this)"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg></button>
+    <div class="noor-menu">
+     <button onclick="noorWhatsApp(this)">واٹس ایپ اسٹیٹس</button>
+     <button onclick="noorShare(this)">شیئر</button>
+     <button onclick="noorDownload(this)">ڈاؤن لوڈ</button>
+     <button onclick="noorCopy(this)">کاپی</button>
+    </div>
+   </div>
+  </div>
+
+  <!-- پانچواں ڈبہ: اچھی بات -->
+  <div class="noor-card">
+   <div class="noor-card-head">
+    <span class="noor-heart" onclick="noorLike(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span>
+    آج کی اچھی بات
+   </div>
+   <h3>اچھی بات</h3>
+   <p>یہاں آج کی اچھی بات آئے گی۔</p>
+   <div class="noor-actions">
+    <button onclick="noorMenu(this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
+    <button onclick="noorShare(this)"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7 15.3 6.3M8.7 13.3l6.6 4.4"/></svg></button>
+    <button onclick="noorDownload(this)"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg></button>
+    <button onclick="noorCopy(this)"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg></button>
+    <div class="noor-menu">
+     <button onclick="noorWhatsApp(this)">واٹس ایپ اسٹیٹس</button>
+     <button onclick="noorShare(this)">شیئر</button>
+     <button onclick="noorDownload(this)">ڈاؤن لوڈ</button>
+     <button onclick="noorCopy(this)">کاپی</button>
+    </div>
+   </div>
+  </div>
+
+ </section>
 </section>
 
-<section class="page" data-page="quran"><h2 class="section-title">قرآن مجید</h2><div class="grid"><button class="tile" data-toggle="qread"><span class="em">📖</span><strong>قرآن مجید پڑھیں</strong></button><button class="tile" data-toggle="qtrans"><span class="em">🌙</span><strong>ترجمہ منتخب کریں</strong></button></div><div class="card hidden" data-panel="qread"><h3>مصحف کی لائنیں منتخب کریں</h3><div class="grid" id="lineOptions"></div><p class="notice" id="lineMessage">اصل صفحات اور تجویدی رنگ مستند ماخذ سے شامل کرنا باقی ہیں۔</p></div><div class="card hidden" data-panel="qtrans"><h3>ترجمے کی زبان</h3><select class="field"><option>اردو</option><option>پشتو</option><option>العربية</option><option>English</option></select><p class="notice">مستند تراجم کا ڈیٹا منسلک کرنا باقی ہے۔</p></div></section>
+<script>
+function noorLike(el){
+ el.classList.toggle("liked");
+}
 
-<section class="page" data-page="hadith"><h2 class="section-title">حدیث کی کتب</h2><input class="field" id="bookSearch" placeholder="کتاب تلاش کریں"><div class="grid" id="bookList"></div><p class="notice">اصل حدیث متن، ابواب اور حوالہ جات کا ڈیٹا شامل کرنا باقی ہے۔</p></section>
+function noorCardText(el){
+ const card=el.closest(".noor-card");
+ return card.querySelector(".noor-card-head").innerText.trim()+"\n"+
+ card.querySelector("h3").innerText+"\n"+
+ card.querySelector("p").innerText;
+}
 
-<section class="page" data-page="azkar"><h2 class="section-title">اذکار و دعائیں</h2><div class="grid" id="azkarList"></div><div class="card" style="text-align:center"><h3>ڈیجیٹل تسبیح</h3><div id="count" style="font-size:38px;color:var(--g)">0</div><button class="action" id="tasbeeh">تسبیح کریں</button> <button class="action" id="reset">دوبارہ شروع</button></div></section>
+function noorMenu(el){
+ const menu=el.parentElement.querySelector(".noor-menu");
+ document.querySelectorAll(".noor-menu").forEach(m=>{
+  if(m!==menu)m.classList.remove("open");
+ });
+ menu.classList.toggle("open");
+}
 
-<section class="page" data-page="education"><div class="welcome"><h2>النور آن لائن ٹیچنگ سینٹر</h2><p>قرآن مجید کی آن لائن تعلیم</p></div><h3 class="section-title">ہمارے کورسز</h3><div class="grid" id="courses"></div></section>
+async function noorCopy(el){
+ const text=noorCardText(el);
+ try{
+  await navigator.clipboard.writeText(text);
+ }catch(e){
+  const area=document.createElement("textarea");
+  area.value=text;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+ }
+ const menu=el.closest(".noor-card").querySelector(".noor-menu");
+ if(menu)menu.classList.remove("open");
+}
 
-<section class="page" data-page="shopping"><h2 class="section-title">النور شاپنگ سینٹر</h2><p class="notice">یہ ابتدائی ڈیزائن ہے۔ مصنوعات اور مشترکہ آن لائن آرڈر سسٹم بعد میں منسلک ہوگا۔</p><div class="grid"><div class="tile"><span class="em">🛍️</span><strong>مصنوعات جلد شامل ہوں گی</strong></div><div class="tile"><span class="em">📦</span><strong>آرڈر کی سہولت بعد میں</strong></div></div></section>
+async function noorShare(el){
+ const text=noorCardText(el);
+ if(navigator.share){
+  try{await navigator.share({text});}catch(e){}
+ }else{
+  noorCopy(el);
+ }
+}
 
-<section class="page" data-page="more"><h2 class="section-title">مزید سہولیات</h2><div class="grid" id="moreList"></div></section>
+function noorWhatsApp(el){
+ const text=noorCardText(el);
+ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+ el.closest(".noor-menu").classList.remove("open");
+}
+
+function noorDownload(el){
+ const text=noorCardText(el);
+ const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="noor-ul-islam.txt";
+ a.click();
+ URL.revokeObjectURL(url);
+ const menu=el.closest(".noor-card").querySelector(".noor-menu");
+ if(menu)menu.classList.remove("open");
+}
+
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".noor-actions")){
+  document.querySelectorAll(".noor-menu").forEach(m=>m.classList.remove("open"));
+ }
+});
+</script>
+
+<!-- قرآن مجید -->
+<section class="page" data-page="quran">
+ <h2 class="section-title">قرآن مجید</h2>
+ <div class="grid">
+  <button class="tile" data-toggle="qread"><span class="em">📖</span><strong>قرآن مجید پڑھیں</strong></button>
+  <button class="tile" data-toggle="qtrans"><span class="em">🌙</span><strong>ترجمہ منتخب کریں</strong></button>
+ </div>
+ <div class="card hidden" data-panel="qread">
+  <h3>مصحف کی لائنیں منتخب کریں</h3>
+  <div class="grid" id="lineOptions"></div>
+  <p class="notice" id="lineMessage">اصل صفحات اور تجویدی رنگ مستند ماخذ سے شامل کرنا باقی ہیں۔</p>
+ </div>
+ <div class="card hidden" data-panel="qtrans">
+  <h3>ترجمے کی زبان</h3>
+  <select class="field">
+   <option>اردو</option><option>پشتو</option><option>العربية</option><option>English</option>
+  </select>
+  <p class="notice">مستند تراجم کا ڈیٹا منسلک کرنا باقی ہے۔</p>
+ </div>
+</section>
+
+<!-- حدیث -->
+<section class="page" data-page="hadith">
+ <h2 class="section-title">حدیث کی کتب</h2>
+ <input class="field" id="bookSearch" placeholder="کتاب تلاش کریں">
+ <div class="grid" id="bookList"></div>
+ <p class="notice">اصل حدیث متن، ابواب اور حوالہ جات کا ڈیٹا شامل کرنا باقی ہے۔</p>
+</section>
+
+<!-- اذکار -->
+<section class="page" data-page="azkar">
+ <h2 class="section-title">اذکار و دعائیں</h2>
+ <div class="grid" id="azkarList"></div>
+ <div class="card" style="text-align:center">
+  <h3>ڈیجیٹل تسبیح</h3>
+  <div id="count" style="font-size:38px;color:var(--g)">0</div>
+  <button class="action" id="tasbeeh">تسبیح کریں</button>
+  <button class="action" id="reset">دوبارہ شروع</button>
+ </div>
+</section>
+
+<!-- تعلیم -->
+<section class="page" data-page="education">
+ <div class="welcome">
+  <h2>النور آن لائن ٹیچنگ سینٹر</h2>
+  <p>قرآن مجید کی آن لائن تعلیم</p>
+ </div>
+ <h3 class="section-title">ہمارے کورسز</h3>
+ <div class="grid" id="courses"></div>
+</section>
+
+<!-- شاپنگ -->
+<section class="page" data-page="shopping">
+ <h2 class="section-title">النور شاپنگ سینٹر</h2>
+ <p class="notice">یہ ابتدائی ڈیزائن ہے۔ مصنوعات اور مشترکہ آن لائن آرڈر سسٹم بعد میں منسلک ہوگا۔</p>
+ <div class="grid">
+  <div class="tile"><span class="em">🛍️</span><strong>مصنوعات جلد شامل ہوں گی</strong></div>
+  <div class="tile"><span class="em">📦</span><strong>آرڈر کی سہولت بعد میں</strong></div>
+ </div>
+</section>
+
+<!-- مزید -->
+<section class="page" data-page="more">
+ <h2 class="section-title">مزید سہولیات</h2>
+ <div class="grid" id="moreList"></div>
+</section>
+
 </main>
+
 <!-- 14 تا 23 🟩 END: تمام مرکزی صفحات -->
+
 
 <!-- 24 🟪 START: نیچے کے سات بٹنوں کا HTML -->
 <nav class="bottom-nav">
