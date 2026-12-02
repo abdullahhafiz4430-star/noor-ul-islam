@@ -477,7 +477,6 @@ function noorWhatsApp(el){
  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
  el.closest(".noor-menu").classList.remove("open");
 }
-
 function noorDownload(el){
  const text=noorCardText(el);
  const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
