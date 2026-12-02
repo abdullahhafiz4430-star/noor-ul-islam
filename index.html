@@ -173,10 +173,11 @@ line-height:2
 
 
 
-/* 24 🟪 START: نیچے کے سات نیویگیشن بٹن — فکسڈ */
+/* 24 🟪 START: نیچے کے سات گول نیویگیشن بٹن */
+
 .bottom-nav{
   position:fixed;
-  bottom:0;
+  bottom:5px;
   left:0;
   right:0;
   margin:0 auto;
@@ -188,56 +189,65 @@ line-height:2
   grid-template-columns:repeat(7,minmax(0,1fr));
   align-items:center;
   direction:rtl;
-  background:#fffdf8;
-  border-top:1px solid var(--line);
-  box-shadow:0 -6px 22px #173d2b18;
-  padding:6px 2px calc(6px + env(safe-area-inset-bottom));
+  background:#fff;
+  border:1px solid #e9dfc4;
+  border-radius:999px;
+  box-shadow:0 -3px 16px #173d2b18;
+  padding:3px 2px;
 }
 
 .nav-btn{
   width:100%;
+  max-width:54px;
+  height:48px;
   min-width:0;
+  justify-self:center;
   border:0;
   background:transparent;
-  color:#718078;
-  border-radius:10px;
+  color:#07543b;
+  border-radius:50%;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:3px;
-  padding:7px 0;
-  font-size:clamp(8px,2.5vw,10px);
+  gap:2px;
+  padding:3px 0;
+  font-size:clamp(10px,2.9vw,12px);
+  font-weight:800;
   white-space:nowrap;
-  transform:none;
 }
 
 .nav-btn .ico{
-  font-size:20px;
-  line-height:1.2;
+  font-size:17px;
+  line-height:1.1;
 }
 
 .nav-btn.selected{
-  background:#eaf2e9;
-  color:var(--g);
-  font-weight:bold;
-  transform:none;
+  width:54px;
+  max-width:54px;
+  height:54px;
+  background:#033b2b;
+  color:#fff;
+  border:0;
+  border-radius:50%;
+  font-weight:900;
+  box-shadow:0 2px 7px #033b2b35;
+}
+
+.nav-btn.selected .ico{
+  font-size:19px;
 }
 
 .nav-btn.home-nav{
-  border:2px solid var(--gold);
-  background:var(--g);
-  color:white;
-  min-height:55px;
-  transform:none;
-  border-radius:13px;
+  min-height:0;
+  border:0;
+  background:transparent;
+  color:#07543b;
+  border-radius:50%;
 }
 
-.nav-btn.home-nav.selected{
-  background:var(--deep);
-  transform:none;
-}
-/* 24 🟪 END: نیچے کے سات نیویگیشن بٹن — فکسڈ */
+/* 24 🟪 END: نیچے کے سات گول نیویگیشن بٹن */
+
 
 
 /* 25 🟪 START: سائیڈ مینیو / ڈراور */
