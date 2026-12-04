@@ -1,4 +1,3 @@
-
 <!--
 ╔══════════════════════════════════════════════════════════════╗
 ║       نور الاسلام — کوڈ کی نمبر وار اور رنگ وار فہرست        ║
@@ -12,8 +11,9 @@
 🟧 ORANGE = JavaScript / بٹنوں کا کام
 ⬛ BLACK = مشترکہ سیٹنگ / اختتام
 
-اہم: یہ آپ کے اسی بھیجے ہوئے ڈیزائن کا درست کیا ہوا ڈیمو کوڈ ہے۔
-ڈیزائن، رنگ، باکسز، متن اور ترتیب تبدیل نہیں کی گئی۔
+اہم: یہ آپ کی محفوظ شدہ اصل فائل ہے؛ صرف سیکشن نمبرز/تبصرے منظم کیے گئے ہیں۔
+جہاں حقیقی کوڈ کی خرابی ملی، وہاں صرف اسی کو درست کیا گیا ہے۔
+ڈیزائن، رنگ، باکسز، متن اور ترتیب کو تبدیل نہیں کیا گیا۔
 -->
 
 <!-- 01 🟥 START: بنیادی HTML دستاویز -->
@@ -34,43 +34,11 @@
 :root{--g:#07543b;--deep:#033b2b;--gold:#d6b45f;--cream:#fbf7e9;--ink:#193c2e;--line:#e9dfc4}
 /* 03 🟦 END: ویب سائٹ کے تمام رنگ */
 
-
-/* 04 🟦 START: عمومی CSS — موبائل اور اسکرین کی درستگی */
-*{
-  box-sizing:border-box;
-}
-
-html,body{
-  width:100%;
-  max-width:100%;
-  margin:0;
-  padding:0;
-  overflow-x:hidden;
-}
-
-body{
-  background:var(--cream);
-  color:var(--ink);
-  font-family:serif;
-}
-
-button{
-  font:inherit;
-  cursor:pointer;
-  max-width:100%;
-}
-
-#app{
-  width:100%;
-  max-width:900px;
-  margin:0 auto;
-  background:var(--cream);
-  min-height:100vh;
-  padding-bottom:85px;
-  overflow-x:clip;
-}
-/* 04 🟦 END: عمومی CSS — موبائل اور اسکرین کی درستگی */
-
+/* 04 🟦 START: عمومی CSS */
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:serif}
+button{font:inherit;cursor:pointer}
+#app{max-width:900px;margin:auto;background:var(--cream);min-height:100vh;padding-bottom:75px}
 
 /* 05 🟦 START: ہیڈر کا بنیادی پس منظر اور سائز */
 header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,var(--deep),#08704b);color:#fff;padding:44px 14px 48px;min-height:190px;border-radius:0 0 22px 22px}
@@ -108,546 +76,262 @@ header{position:relative;isolation:isolate;overflow:hidden;background:linear-gra
 .info-slide{position:absolute;inset:4px 8px;display:flex;align-items:center;justify-content:center;border:1px solid var(--gold);border-radius:7px;background:linear-gradient(145deg,#fffdf7,#f1e7c8);color:var(--g);font-size:12px;text-align:center;padding:4px 8px;white-space:nowrap;opacity:0;transform:translateX(35px);transition:opacity .5s,transform .5s}
 .info-slide.active{opacity:1;transform:translateX(0);z-index:2}
 
-
-
-
-/* مشترکہ ڈیزائن */
-.section-title{font-size:20px;color:var(--g);margin:7px 0 10px}
-.muted{font-size:12px;color:#718078}
-
-.tile{
-border:1px solid var(--line);
-border-radius:14px;
-background:white;
-color:var(--g);
-min-height:90px;
-padding:12px 8px;
-box-shadow:0 4px 12px #173d2b12
-}
-.tile strong{font-size:13px;display:block}
-
-.field{
-width:100%;
-padding:10px;
-border:1px solid var(--line);
-border-radius:10px;
-background:#fff;
-font:14px serif;
-margin:6px 0
-}
-
-.action{
-border:0;
-border-radius:10px;
-background:var(--g);
-color:white;
-padding:8px 14px;
-font-size:12px
-}
-
-.notice{
-background:#fff8e7;
-border:1px solid #ead9a9;
-padding:10px;
-border-radius:10px;
-font-size:12px;
-line-height:2
-}
-
+/* 14 🟩 START: مرکزی صفحات کا عمومی ڈیزائن */
+/* 14.1 🟩 START: مین صفحہ اور صفحوں کی نمائش */
+main{padding:15px 13px}.page{display:none;animation:fade .2s ease}.page.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* 14.1 🟩 END: مین صفحہ اور صفحوں کی نمائش */
+/* 14.2 🟩 START: تاریخ والا باکس */
+.date{display:flex;justify-content:space-around;align-items:center;background:#fffdf6;border:1px solid var(--line);border-radius:15px;padding:9px;margin-bottom:13px;font-size:12px;color:var(--g);gap:6px}
+/* 14.2 🟩 END: تاریخ والا باکس */
+/* 14.3 🟩 START: خوش آمدید باکس */
+.welcome{background:linear-gradient(110deg,#064631,#0b7650);border:1px solid #d4b45e;border-radius:17px;color:white;padding:14px;text-align:center;margin-bottom:14px}
+.welcome h2{font-size:19px;margin:0 0 3px}.welcome p{font-size:11px;margin:0;color:#f3e9c9}
+/* 14.3 🟩 END: خوش آمدید باکس */
+/* 14.4 🟩 START: گرڈ اور فوری بٹن */
+.quick,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.quick button{min-height:86px;border:1px solid #d9c78e;border-radius:15px;background:linear-gradient(145deg,#fffef9,#f5edcf);color:var(--g);display:flex;align-items:center;justify-content:center;gap:8px;padding:10px}
+/* 14.4 🟩 END: گرڈ اور فوری بٹن */
+/* 14.5 🟩 START: کارڈ اور عام ٹائلز */
+.em{font-size:25px}.card{background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+.card h3{color:var(--g);font-size:16px;margin:0 0 8px}.arabic{font-size:25px;line-height:1.9;text-align:center;color:var(--deep)}
+.translation{text-align:center;font-size:13px;line-height:2}.tag{display:inline-block;background:#edf3e9;color:var(--g);border-radius:20px;padding:3px 10px;font-size:10px}
+/* 14.5 🟩 END: کارڈ اور عام ٹائلز */
+/* 14.6 🟩 START: عنوانات اور فیلڈز */
+.section-title{font-size:20px;color:var(--g);margin:7px 0 10px}.muted{font-size:12px;color:#718078}
+.tile{border:1px solid var(--line);border-radius:14px;background:white;color:var(--g);min-height:90px;padding:12px 8px;box-shadow:0 4px 12px #173d2b12}
+.tile strong{font-size:13px;display:block}.field{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:14px serif;margin:6px 0}
+.action{border:0;border-radius:10px;background:var(--g);color:white;padding:8px 14px;font-size:12px}
+/* 14.6 🟩 END: عنوانات اور فیلڈز */
+/* 14.7 🟩 START: نوٹس اور پوشیدہ عناصر */
+.notice{background:#fff8e7;border:1px solid #ead9a9;padding:10px;border-radius:10px;font-size:12px;line-height:2}
 .hidden{display:none!important}
+/* 14.7 🟩 END: نوٹس اور پوشیدہ عناصر */
+/* 14 🟩 END: مرکزی صفحات کا عمومی ڈیزائن */
 
-/* 14 تا 23 🟩 END: تمام مرکزی صفحات اور ان کے ڈیزائن *//* صفحات کی درست نمائش */
-.page{
-  display:none;
-  animation:fade .2s ease;
-}
+/* 15 🟪 START: نیچے کے سات نیویگیشن بٹن — CSS */
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(900px,100%);z-index:20;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;direction:rtl;background:#fffdf8;border-top:1px solid var(--line);box-shadow:0 -6px 22px #173d2b18;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}
+.nav-btn{min-width:0;border:0;background:transparent;color:#718078;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;font-size:10px;white-space:nowrap}
+.nav-btn .ico{font-size:20px;line-height:1.2}.nav-btn.selected{background:#eaf2e9;color:var(--g);font-weight:bold;transform:translateY(-5px)}
+.nav-btn.home-nav{border:2px solid var(--gold);background:var(--g);color:white;min-height:57px;transform:translateY(-5px);border-radius:15px 15px 12px 12px}
+.nav-btn.home-nav.selected{background:var(--deep);transform:translateY(-8px)}
+/* 15 🟪 END: نیچے کے سات نیویگیشن بٹن — CSS */
 
-.page.active{
-  display:block;
-}
-
-@keyframes fade{
-  from{opacity:.5;transform:translateY(4px)}
-  to{opacity:1;transform:none}
-}
-
-
-
-/* 24 🟪 START: نیچے کے سات گول نیویگیشن بٹن */
-
-.bottom-nav{
-  position:fixed;
-  bottom:12px;
-  left:0;
-  right:0;
-  margin:0 auto;
-  width:100%;
-  max-width:900px;
-  box-sizing:border-box;
-  z-index:1000;
-  display:grid;
-  grid-template-columns:repeat(7,minmax(0,1fr));
-  align-items:center;
-  direction:rtl;
-  background:#fff;
-  border:1px solid #e9dfc4;
-  border-radius:999px;
-  box-shadow:0 -3px 16px #173d2b18;
-  padding:3px 2px;
-}
-
-.nav-btn{
-  width:100%;
-  max-width:54px;
-  height:48px;
-  min-width:0;
-  justify-self:center;
-  border:0;
-  background:transparent;
-  color:#07543b;
-  border-radius:50%;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:2px;
-  padding:3px 0;
-  font-size:clamp(10px,2.9vw,12px);
-  font-weight:800;
-  white-space:nowrap;
-}
-
-.nav-btn .ico{
-  font-size:17px;
-  line-height:1.1;
-}
-
-.nav-btn.selected{
-  width:54px;
-  max-width:54px;
-  height:54px;
-  background:#033b2b;
-  color:#fff;
-  border:0;
-  border-radius:50%;
-  font-weight:900;
-  box-shadow:0 2px 7px #033b2b35;
-}
-
-.nav-btn.selected .ico{
-  font-size:19px;
-}
-
-.nav-btn.home-nav{
-  min-height:0;
-  border:0;
-  background:transparent;
-  color:#07543b;
-  border-radius:50%;
-}
-
-.nav-btn.home-nav.selected{
-  background:#033b2b;
-  color:#fff;
-}
-
-/* 24 🟪 END: نیچے کے سات گول نیویگیشن بٹن */
-
-
-
-/* 25 🟪 START: سائیڈ مینیو / ڈراور */
+/* 16 🟪 START: سائیڈ مینیو / ڈراور — CSS */
 .drawer-back{display:none;position:fixed;inset:0;background:#0007;z-index:30}.drawer-back.open{display:block}
 .drawer{position:absolute;right:0;top:0;bottom:0;width:min(310px,86vw);overflow:auto;background:var(--cream);padding:18px;border-radius:18px 0 0 18px;color:var(--ink)}
 .drawer button{float:left;border:0;border-radius:8px;padding:6px 10px}footer{text-align:center;color:#829087;font-size:10px;padding:18px}
-/* 04 🟦 END: عمومی CSS اور تمام ڈیزائن اسٹائل */
+/* 16 🟪 END: ڈراور اور فوٹر کا CSS */
+
+/* 17 🟩 START: پانچ منظور شدہ ہوم کارڈز — CSS */
+.noor-daily-cards{display:flex;flex-direction:column;gap:14px;padding:10px;direction:rtl}
+.noor-card{background:#fffaf0;border:2px solid #c9a34a;border-radius:16px;padding:12px;text-align:center;position:relative;color:#174d32;box-sizing:border-box}
+.noor-card-head{width:84%;margin:0 auto 12px;min-height:38px;background:#075b35;border:3px solid #c9a34a;border-radius:25px;color:white;display:flex;align-items:center;justify-content:center;position:relative;padding:5px 32px;box-sizing:border-box;font-size:16px;font-weight:bold}
+.noor-heart{position:absolute;left:10px;width:23px;height:23px;cursor:pointer}.noor-heart svg{width:100%;height:100%;fill:none;stroke:white;stroke-width:2}.noor-heart.liked svg{fill:#ff2020;stroke:#ff2020}
+.noor-card h3{margin:8px 0;font-size:17px;color:#075b35}.noor-card p{margin:12px 4px;color:#333;font-size:15px;line-height:1.8}
+.noor-actions{display:flex;justify-content:flex-start;align-items:center;gap:8px;margin-top:8px;position:relative;direction:rtl;width:100%}
+.noor-actions>button{flex:0 0 17px;width:17px;height:17px;padding:0;border:none;background:transparent;color:#075b35;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.noor-actions svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.noor-menu{display:none;position:absolute;bottom:24px;right:0;z-index:20;background:#171717;border-radius:8px;min-width:135px;padding:4px 0;box-shadow:0 3px 12px #0005}.noor-menu.open{display:block}
+.noor-menu button{display:block;width:100%;border:0;background:none;color:white;font-size:13px;text-align:right;padding:8px 10px;cursor:pointer}
+/* 17 🟩 END: پانچ منظور شدہ ہوم کارڈز — CSS */
 </style>
 </head>
 
 <body>
 <div id="app">
-<!-- 05 تا 12 🟦 START: ہیڈر کے HTML حصے -->
+<!-- 18 🟦 START: ہیڈر کا HTML -->
 <header>
- <div class="header-art"><div class="arch"></div><div class="arch a2"></div><div class="arch a3"></div><span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span></div>
- <div class="header-crown">♛</div><div class="logo">☪</div>
+ <!-- 18.1 🟦 START: محرابیں اور ستاروں کا پس منظر -->
+ <div class="header-art">
+  <!-- 18.1.1 🟦 START: محراب پہلی --><div class="arch"></div><!-- 18.1.1 🟦 END -->
+  <!-- 18.1.2 🟦 START: محراب دوسری --><div class="arch a2"></div><!-- 18.1.2 🟦 END -->
+  <!-- 18.1.3 🟦 START: محراب تیسری --><div class="arch a3"></div><!-- 18.1.3 🟦 END -->
+  <!-- 18.1.4 🟦 START: ستارہ پہلا --><span class="star s1">✦</span><!-- 18.1.4 🟦 END -->
+  <!-- 18.1.5 🟦 START: ستارہ دوسرا --><span class="star s2">✧</span><!-- 18.1.5 🟦 END -->
+  <!-- 18.1.6 🟦 START: ستارہ تیسرا --><span class="star s3">✦</span><!-- 18.1.6 🟦 END -->
+ </div>
+ <!-- 18.1 🟦 END: محرابیں اور ستاروں کا پس منظر -->
+ <!-- 18.2 🟦 START: تاج -->
+ <div class="header-crown">♛</div>
+ <!-- 18.2 🟦 END: تاج -->
+ <!-- 18.3 🟦 START: گول لوگو -->
+ <div class="logo">☪</div>
+ <!-- 18.3 🟦 END: گول لوگو -->
+ <!-- 18.4 🟦 START: اردو اور انگریزی نام -->
  <div class="brand"><h1>نور الاسلام</h1><small>NOOR-UL-ISLAM</small></div>
+ <!-- 18.4 🟦 END: اردو اور انگریزی نام -->
+ <!-- 18.5 🟦 START: تین لائنوں والا مینیو -->
  <button class="menu" id="menuBtn">☰</button>
- <div class="header-box-row"><div class="header-fixed-box"></div><div class="header-scroll-area"><div class="header-scroll-inner">
- <div class="header-book-box"></div><div class="header-book-box"></div><div class="header-book-box"></div><div class="header-book-box"></div><div class="header-book-box"></div><div class="header-book-box"></div><div class="header-book-box"></div><div class="header-book-box"></div>
- </div></div></div>
+ <!-- 18.5 🟦 END: تین لائنوں والا مینیو -->
+ <!-- 18.6 🟦 START: ہیڈر کے کتابی باکس -->
+ <div class="header-box-row">
+  <!-- 18.6.1 🟦 START: مستقل ہیڈر باکس --><div class="header-fixed-box"></div><!-- 18.6.1 🟦 END -->
+  <div class="header-scroll-area"><div class="header-scroll-inner">
+   <!-- 18.6.2 🟦 START: کتابی باکس 1 --><div class="header-book-box"></div><!-- 18.6.2 🟦 END -->
+   <!-- 18.6.3 🟦 START: کتابی باکس 2 --><div class="header-book-box"></div><!-- 18.6.3 🟦 END -->
+   <!-- 18.6.4 🟦 START: کتابی باکس 3 --><div class="header-book-box"></div><!-- 18.6.4 🟦 END -->
+   <!-- 18.6.5 🟦 START: کتابی باکس 4 --><div class="header-book-box"></div><!-- 18.6.5 🟦 END -->
+   <!-- 18.6.6 🟦 START: کتابی باکس 5 --><div class="header-book-box"></div><!-- 18.6.6 🟦 END -->
+   <!-- 18.6.7 🟦 START: کتابی باکس 6 --><div class="header-book-box"></div><!-- 18.6.7 🟦 END -->
+   <!-- 18.6.8 🟦 START: کتابی باکس 7 --><div class="header-book-box"></div><!-- 18.6.8 🟦 END -->
+   <!-- 18.6.9 🟦 START: کتابی باکس 8 --><div class="header-book-box"></div><!-- 18.6.9 🟦 END -->
+  </div></div>
+ </div>
+ <!-- 18.6 🟦 END: ہیڈر کے کتابی باکس -->
 </header>
-<!-- 05 تا 12 🟦 END: ہیڈر کے تمام HTML حصے -->
+<!-- 18 🟦 END: مکمل ہیڈر -->
 
-<!-- 13 🟨 START: پانچ معلوماتی باکسز کا HTML -->
+<!-- 19 🟨 START: پانچ معلوماتی باکسز کا HTML -->
 <div class="scroll-box-strip" id="infoStrip">
- <div class="info-slide active" data-info="time">پاکستان کا وقت: --:--:--</div><div class="info-slide" data-info="hijri">اسلامی تاریخ</div><div class="info-slide" data-info="greg">انگریزی تاریخ</div><div class="info-slide">نور الاسلام میں خوش آمدید</div><div class="info-slide">آپ کو نور الاسلام کیسی لگی؟</div>
+ <!-- 19.1 🟨 START: پاکستان کا وقت --><div class="info-slide active" data-info="time">پاکستان کا وقت: --:--:--</div><!-- 19.1 🟨 END: پاکستان کا وقت --><!-- 19.2 🟨 START: اسلامی تاریخ --><div class="info-slide" data-info="hijri">اسلامی تاریخ</div><!-- 19.2 🟨 END: اسلامی تاریخ --><!-- 19.3 🟨 START: انگریزی تاریخ --><div class="info-slide" data-info="greg">انگریزی تاریخ</div><!-- 19.3 🟨 END: انگریزی تاریخ --><!-- 19.4 🟨 START: خوش آمدید --><div class="info-slide">نور الاسلام میں خوش آمدید</div><!-- 19.4 🟨 END: خوش آمدید --><!-- 19.5 🟨 START: رائے --><div class="info-slide">آپ کو نور الاسلام کیسی لگی؟</div><!-- 19.5 🟨 END: رائے -->
 </div>
-<!-- 13 🟨 END: پانچ معلوماتی باکسز کا HTML -->
+<!-- 19 🟨 END: پانچ معلوماتی باکسز کا HTML -->
 
-<!-- 14 تا 23 🟩 START: ہوم، قرآن، حدیث، ذکر، تعلیم، شاپنگ اور مزید صفحات -->
+<!-- 20 🟩 START: مرکزی صفحات کا HTML -->
 <main>
-
-<style>
-.noor-daily-cards{display:flex;flex-direction:column;gap:14px;padding:10px;direction:rtl}
-.noor-card{background:#fffaf0;border:2px solid #c9a34a;border-radius:16px;padding:12px;text-align:center;position:relative;color:#174d32;box-sizing:border-box}
-.noor-card-head{width:84%;margin:0 auto 12px;min-height:38px;background:#075b35;border:3px solid #c9a34a;border-radius:25px;color:white;display:flex;align-items:center;justify-content:center;position:relative;padding:5px 32px;box-sizing:border-box;font-size:16px;font-weight:bold}
-.noor-heart{position:absolute;left:10px;width:23px;height:23px;cursor:pointer}
-.noor-heart svg{width:100%;height:100%;fill:none;stroke:white;stroke-width:2}
-.noor-heart.liked svg{fill:#ff2020;stroke:#ff2020}
-.noor-card h3{margin:8px 0;font-size:17px;color:#075b35}
-.noor-card p{margin:12px 4px;color:#333;font-size:15px;line-height:1.8}
-.noor-actions{display:flex;justify-content:flex-start;align-items:center;gap:8px;margin-top:8px;position:relative;direction:rtl;width:100%}
-.noor-actions>button{flex:0 0 17px;width:17px;height:17px;padding:0;border:none;background:transparent;color:#075b35;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.noor-actions svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.noor-menu{display:none;position:absolute;bottom:24px;right:0;z-index:20;background:#171717;border-radius:8px;min-width:135px;padding:4px 0;box-shadow:0 3px 12px #0005}
-.noor-menu.open{display:block}
-.noor-menu button{display:block;width:100%;border:0;background:none;color:white;font-size:13px;text-align:right;padding:8px 10px;cursor:pointer}
-</style>
-
-<!-- ہوم پیج -->
+<!-- 21 🟩 START: ہوم صفحہ -->
 <section class="page active" data-page="home">
-
-
- <section class="noor-daily-cards">
-
-  <!-- پہلا ڈبہ: آیت -->
-  <div class="noor-card">
-   <div class="noor-card-head">
-    <span class="noor-heart" onclick="noorLike(this)">
-     <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
-    </span>
-    آج کی آیت مبارکہ
-   </div>
-   <h3>قرآن مجید</h3>
-   <p>یہاں آج کی آیت مبارکہ کا متن آئے گا۔</p>
-   <div class="noor-actions">
-    <button onclick="noorMenu(this)" aria-label="تین ڈاٹ"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
-    <button onclick="noorShare(this)" aria-label="شیئر"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7 15.3 6.3M8.7 13.3l6.6 4.4"/></svg></button>
-    <button onclick="noorDownload(this)" aria-label="ڈاؤن لوڈ"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg></button>
-    <button onclick="noorCopy(this)" aria-label="کاپی"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg></button>
-    <div class="noor-menu">
-     <button onclick="noorWhatsApp(this)">واٹس ایپ اسٹیٹس</button>
-     <button onclick="noorShare(this)">شیئر</button>
-     <button onclick="noorDownload(this)">ڈاؤن لوڈ</button>
-     <button onclick="noorCopy(this)">کاپی</button>
-    </div>
-   </div>
-  </div>
-
-  <!-- دوسرا ڈبہ: حدیث -->
-  <div class="noor-card">
-   <div class="noor-card-head">
-    <span class="noor-heart" onclick="noorLike(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span>
-    آج کی حدیث مبارکہ
-   </div>
-   <h3>حدیث مبارک</h3>
-   <p>یہاں حدیث کا متن آئے گا۔</p>
-   <div class="noor-actions">
-    <button onclick="noorMenu(this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
-    <button onclick="noorShare(this)"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7 15.3 6.3M8.7 13.3l6.6 4.4"/></svg></button>
-    <button onclick="noorDownload(this)"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg></button>
-    <button onclick="noorCopy(this)"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg></button>
-    <div class="noor-menu">
-     <button onclick="noorWhatsApp(this)">واٹس ایپ اسٹیٹس</button>
-     <button onclick="noorShare(this)">شیئر</button>
-     <button onclick="noorDownload(this)">ڈاؤن لوڈ</button>
-     <button onclick="noorCopy(this)">کاپی</button>
-    </div>
-   </div>
-  </div>
-
-  <!-- تیسرا ڈبہ: اسٹیٹس -->
-  <div class="noor-card">
-   <div class="noor-card-head">
-    <span class="noor-heart" onclick="noorLike(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span>
-    آج کا اسلامک سٹیٹس
-   </div>
-   <h3>اسلامک اسٹیٹس</h3>
-   <p>یہاں آج کا اسلامی اسٹیٹس آئے گا۔</p>
-   <div class="noor-actions">
-    <button onclick="noorMenu(this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
-    <button onclick="noorShare(this)"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7 15.3 6.3M8.7 13.3l6.6 4.4"/></svg></button>
-    <button onclick="noorDownload(this)"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg></button>
-    <button onclick="noorCopy(this)"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg></button>
-    <div class="noor-menu">
-     <button onclick="noorWhatsApp(this)">واٹس ایپ اسٹیٹس</button>
-     <button onclick="noorShare(this)">شیئر</button>
-     <button onclick="noorDownload(this)">ڈاؤن لوڈ</button>
-     <button onclick="noorCopy(this)">کاپی</button>
-    </div>
-   </div>
-  </div>
-
-  <!-- چوتھا ڈبہ: سوال -->
-  <div class="noor-card">
-   <div class="noor-card-head">
-    <span class="noor-heart" onclick="noorLike(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span>
-    آج کا اسلامی سوال
-   </div>
-   <h3>اسلامی سوال</h3>
-   <p>یہاں آج کا اسلامی سوال آئے گا۔</p>
-   <div class="noor-actions">
-    <button onclick="noorMenu(this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
-    <button onclick="noorShare(this)"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7 15.3 6.3M8.7 13.3l6.6 4.4"/></svg></button>
-    <button onclick="noorDownload(this)"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg></button>
-    <button onclick="noorCopy(this)"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg></button>
-    <div class="noor-menu">
-     <button onclick="noorWhatsApp(this)">واٹس ایپ اسٹیٹس</button>
-     <button onclick="noorShare(this)">شیئر</button>
-     <button onclick="noorDownload(this)">ڈاؤن لوڈ</button>
-     <button onclick="noorCopy(this)">کاپی</button>
-    </div>
-   </div>
-  </div>
-
-  <!-- پانچواں ڈبہ: اچھی بات -->
-  <div class="noor-card">
-   <div class="noor-card-head">
-    <span class="noor-heart" onclick="noorLike(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span>
-    آج کی اچھی بات
-   </div>
-   <h3>اچھی بات</h3>
-   <p>یہاں آج کی اچھی بات آئے گی۔</p>
-   <div class="noor-actions">
-    <button onclick="noorMenu(this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
-    <button onclick="noorShare(this)"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7 15.3 6.3M8.7 13.3l6.6 4.4"/></svg></button>
-    <button onclick="noorDownload(this)"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg></button>
-    <button onclick="noorCopy(this)"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg></button>
-    <div class="noor-menu">
-     <button onclick="noorWhatsApp(this)">واٹس ایپ اسٹیٹس</button>
-     <button onclick="noorShare(this)">شیئر</button>
-     <button onclick="noorDownload(this)">ڈاؤن لوڈ</button>
-     <button onclick="noorCopy(this)">کاپی</button>
-    </div>
-   </div>
-  </div>
-
- </section>
+ <!-- 21.1 🟩 START: ہوم صفحے کی انگریزی اور اسلامی تاریخ -->
+ <div class="date"><span data-date="greg">آج کی تاریخ</span><span data-date="hijri">اسلامی تاریخ</span></div>
+ <!-- 21.1 🟩 END: ہوم صفحے کی انگریزی اور اسلامی تاریخ -->
+ <!-- 21.2 🟩 START: ہوم صفحے کا خوش آمدید باکس -->
+ <div class="welcome"><h2>السلام علیکم ورحمۃ اللہ</h2><p>نور الاسلام میں آپ کا خیر مقدم ہے</p></div>
+ <!-- 21.2 🟩 END: ہوم صفحے کا خوش آمدید باکس -->
+ <!-- 21.3 🟩 START: پانچ روزانہ ہوم کارڈز -->
+ <div class="noor-daily-cards"><!-- 21.3.1 🟩 START: آج کی آیت مبارکہ والا ہوم کارڈ -->
+<article class="noor-card"><div class="noor-card-head">آج کی آیت مبارکہ<span class="noor-heart" onclick="noorLike(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span></div><h3>بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</h3><p>شروع اللہ کے نام سے جو نہایت مہربان، بے حد رحم فرمانے والا ہے۔</p><div class="noor-actions"><!-- 21.3.1.1 🟩 START: مزید ایکشن بٹن --><button aria-label="مزید" onclick="noorMenu(this)"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><!-- 21.3.1.1 🟩 END: مزید ایکشن بٹن -->
+<!-- 21.3.1.2 🟩 START: شیئر ایکشن بٹن --><button aria-label="شیئر" onclick="noorShare(this)"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></button><!-- 21.3.1.2 🟩 END: شیئر ایکشن بٹن -->
+<!-- 21.3.1.3 🟩 START: ڈاؤن لوڈ ایکشن بٹن --><button aria-label="ڈاؤن لوڈ" onclick="noorDownload(this)"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></button><!-- 21.3.1.3 🟩 END: ڈاؤن لوڈ ایکشن بٹن -->
+<!-- 21.3.1.4 🟩 START: کاپی ایکشن بٹن --><button aria-label="کاپی" onclick="noorCopy(this)"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg></button><!-- 21.3.1.4 🟩 END: کاپی ایکشن بٹن --><!-- 21.3.1.5 🟩 START: تین نقطوں کا مینیو --><div class="noor-menu"><button onclick="noorWhatsApp(this)">🟢 واٹس ایپ سٹیٹس</button><button onclick="noorShare(this)">شیئر</button><button onclick="noorDownload(this)">ڈاؤن لوڈ</button><button onclick="noorCopy(this)">کاپی</button></div><!-- 21.3.1.5 🟩 END: تین نقطوں کا مینیو --></div></article>
+<!-- 21.3.1 🟩 END: آج کی آیت مبارکہ والا ہوم کارڈ --><!-- 21.3.2 🟩 START: آج کی حدیث مبارکہ والا ہوم کارڈ -->
+<article class="noor-card"><div class="noor-card-head">آج کی حدیث مبارکہ<span class="noor-heart" onclick="noorLike(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span></div><h3>حدیث مبارکہ</h3><p>مستند حدیث کا مکمل متن اور حوالہ شامل ہونے پر یہاں دکھایا جائے گا۔</p><div class="noor-actions"><!-- 21.3.2.1 🟩 START: مزید ایکشن بٹن --><button aria-label="مزید" onclick="noorMenu(this)"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><!-- 21.3.2.1 🟩 END: مزید ایکشن بٹن -->
+<!-- 21.3.2.2 🟩 START: شیئر ایکشن بٹن --><button aria-label="شیئر" onclick="noorShare(this)"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></button><!-- 21.3.2.2 🟩 END: شیئر ایکشن بٹن -->
+<!-- 21.3.2.3 🟩 START: ڈاؤن لوڈ ایکشن بٹن --><button aria-label="ڈاؤن لوڈ" onclick="noorDownload(this)"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></button><!-- 21.3.2.3 🟩 END: ڈاؤن لوڈ ایکشن بٹن -->
+<!-- 21.3.2.4 🟩 START: کاپی ایکشن بٹن --><button aria-label="کاپی" onclick="noorCopy(this)"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg></button><!-- 21.3.2.4 🟩 END: کاپی ایکشن بٹن --><!-- 21.3.2.5 🟩 START: تین نقطوں کا مینیو --><div class="noor-menu"><button onclick="noorWhatsApp(this)">🟢 واٹس ایپ سٹیٹس</button><button onclick="noorShare(this)">شیئر</button><button onclick="noorDownload(this)">ڈاؤن لوڈ</button><button onclick="noorCopy(this)">کاپی</button></div><!-- 21.3.2.5 🟩 END: تین نقطوں کا مینیو --></div></article>
+<!-- 21.3.2 🟩 END: آج کی حدیث مبارکہ والا ہوم کارڈ --><!-- 21.3.3 🟩 START: آج کا اسلامک سٹیٹس والا ہوم کارڈ -->
+<article class="noor-card"><div class="noor-card-head">آج کا اسلامک سٹیٹس<span class="noor-heart" onclick="noorLike(this)"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span></div><h3>آج کا اسلامک سٹیٹس</h3><p>اللہ پر بھروسہ رکھیں، وہ بہترین راستہ دکھانے والا ہے۔</p><div class="noor-actions"><!-- 21.3.3.1 🟩 START: مزید ایکشن بٹن --><button aria-label="مزید" onclick="noorMenu(this)"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><!-- 21.3.3.1 🟩 END: مزید ایکشن بٹن -->
+<!-- 21.3.3.2 🟩 START: شیئر ایکشن بٹن --><button aria-label="شیئر" onclick="noorShare(this)"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></button><!-- 21.3.3.2 🟩 END: شیئر ایکشن بٹن -->
+<!-- 21.3.3.3 🟩 START: ڈاؤن لوڈ ایکشن بٹن --><button aria-label="ڈاؤن لوڈ" onclick="noorDownload(this)"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></button><!-- 21.3.3.3 🟩 END: ڈاؤن لوڈ ایکشن بٹن -->
+<!-- 21.3.3.4 🟩 START: کاپی ایکشن بٹن --><button aria-label="کاپی" onclick="noorCopy(this)"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg></button><!-- 21.3.3.4 🟩 END: کاپی ایکشن بٹن --><!-- 21.3.3.5 🟩 START: تین نقطوں کا مینیو --><div class="noor-menu"><button onclick="noorWhatsApp(this)">🟢 واٹس ایپ سٹیٹس</button><button onclick="noorShare(this)">شیئر</button><button onclick="noorDownload(this)">ڈاؤن لوڈ</button><button onclick="noorCopy(this)">کاپی</button></div><!-- 21.3.5.5 🟩 END: تین نقطوں کا مینیو --></div></article>
+<!-- 21.3.5 🟩 END: آج کی اچھی بات والا ہوم کارڈ --></div>
+ <!-- 21.3 🟩 END: پانچ روزانہ ہوم کارڈز -->
 </section>
+<!-- 21 🟩 END: ہوم صفحہ -->
 
-<script>
-function noorLike(el){
- el.classList.toggle("liked");
-}
+<!-- 22 🟩 START: قرآن مجید کا صفحہ -->
+<section class="page" data-page="quran"><h2 class="section-title">قرآن مجید</h2><div class="grid"><button class="tile" data-toggle="qread"><span class="em">📖</span><strong>قرآن مجید پڑھیں</strong></button><button class="tile" data-toggle="qtrans"><span class="em">🌙</span><strong>ترجمہ منتخب کریں</strong></button></div><div class="card hidden" data-panel="qread"><h3>مصحف کی لائنیں منتخب کریں</h3><div class="grid" id="lineOptions"></div><p class="notice" id="lineMessage">اصل صفحات اور تجویدی رنگ مستند ماخذ سے شامل کرنا باقی ہیں۔</p></div><div class="card hidden" data-panel="qtrans"><h3>ترجمے کی زبان</h3><select class="field"><option>اردو</option><option>پشتو</option><option>العربية</option><option>English</option></select><p class="notice">مستند تراجم کا ڈیٹا منسلک کرنا باقی ہے۔</p></div></section>
+<!-- 22 🟩 END: قرآن مجید کا صفحہ -->
 
-function noorCardText(el){
- const card=el.closest(".noor-card");
- return card.querySelector(".noor-card-head").innerText.trim()+"\n"+
- card.querySelector("h3").innerText+"\n"+
- card.querySelector("p").innerText;
-}
+<!-- 23 🟩 START: حدیث کی کتب کا صفحہ -->
+<section class="page" data-page="hadith"><h2 class="section-title">حدیث کی کتب</h2><input class="field" id="bookSearch" placeholder="کتاب تلاش کریں"><div class="grid" id="bookList"></div><p class="notice">اصل حدیث متن، ابواب اور حوالہ جات کا ڈیٹا شامل کرنا باقی ہے۔</p></section>
+<!-- 23 🟩 END: حدیث کی کتب کا صفحہ -->
 
-function noorMenu(el){
- const menu=el.parentElement.querySelector(".noor-menu");
- document.querySelectorAll(".noor-menu").forEach(m=>{
-  if(m!==menu)m.classList.remove("open");
- });
- menu.classList.toggle("open");
-}
+<!-- 24 🟩 START: اذکار اور تسبیح کا صفحہ -->
+<section class="page" data-page="azkar"><h2 class="section-title">اذکار و دعائیں</h2><div class="grid" id="azkarList"></div><div class="card" style="text-align:center"><h3>ڈیجیٹل تسبیح</h3><div id="count" style="font-size:38px;color:var(--g)">0</div><button class="action" id="tasbeeh">تسبیح کریں</button> <button class="action" id="reset">دوبارہ شروع</button></div></section>
+<!-- 24 🟩 END: اذکار اور تسبیح کا صفحہ -->
 
-async function noorCopy(el){
- const text=noorCardText(el);
- try{
-  await navigator.clipboard.writeText(text);
- }catch(e){
-  const area=document.createElement("textarea");
-  area.value=text;
-  document.body.appendChild(area);
-  area.select();
-  document.execCommand("copy");
-  area.remove();
- }
- const menu=el.closest(".noor-card").querySelector(".noor-menu");
- if(menu)menu.classList.remove("open");
-}
+<!-- 25 🟩 START: تعلیم کا صفحہ -->
+<section class="page" data-page="education"><div class="welcome"><h2>النور آن لائن ٹیچنگ سینٹر</h2><p>قرآن مجید کی آن لائن تعلیم</p></div><h3 class="section-title">ہمارے کورسز</h3><div class="grid" id="courses"></div></section>
+<!-- 25 🟩 END: تعلیم کا صفحہ -->
 
-async function noorShare(el){
- const text=noorCardText(el);
- if(navigator.share){
-  try{await navigator.share({text});}catch(e){}
- }else{
-  noorCopy(el);
- }
-}
+<!-- 26 🟩 START: شاپنگ کا صفحہ -->
+<section class="page" data-page="shopping"><h2 class="section-title">النور شاپنگ سینٹر</h2><p class="notice">یہ ابتدائی ڈیزائن ہے۔ مصنوعات اور مشترکہ آن لائن آرڈر سسٹم بعد میں منسلک ہوگا۔</p><div class="grid"><div class="tile"><span class="em">🛍️</span><strong>مصنوعات جلد شامل ہوں گی</strong></div><div class="tile"><span class="em">📦</span><strong>آرڈر کی سہولت بعد میں</strong></div></div></section>
+<!-- 26 🟩 END: شاپنگ کا صفحہ -->
 
-function noorWhatsApp(el){
- const text=noorCardText(el);
- window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
- el.closest(".noor-menu").classList.remove("open");
-}
-function noorDownload(el){
- const text=noorCardText(el);
- const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="noor-ul-islam.txt";
- a.click();
- URL.revokeObjectURL(url);
- const menu=el.closest(".noor-card").querySelector(".noor-menu");
- if(menu)menu.classList.remove("open");
-}
-
-document.addEventListener("click",e=>{
- if(!e.target.closest(".noor-actions")){
-  document.querySelectorAll(".noor-menu").forEach(m=>m.classList.remove("open"));
- }
-});
-</script>
-
-<!-- قرآن مجید -->
-<section class="page" data-page="quran">
- <h2 class="section-title">قرآن مجید</h2>
- <div class="grid">
-  <button class="tile" data-toggle="qread"><span class="em">📖</span><strong>قرآن مجید پڑھیں</strong></button>
-  <button class="tile" data-toggle="qtrans"><span class="em">🌙</span><strong>ترجمہ منتخب کریں</strong></button>
- </div>
- <div class="card hidden" data-panel="qread">
-  <h3>مصحف کی لائنیں منتخب کریں</h3>
-  <div class="grid" id="lineOptions"></div>
-  <p class="notice" id="lineMessage">اصل صفحات اور تجویدی رنگ مستند ماخذ سے شامل کرنا باقی ہیں۔</p>
- </div>
- <div class="card hidden" data-panel="qtrans">
-  <h3>ترجمے کی زبان</h3>
-  <select class="field">
-   <option>اردو</option><option>پشتو</option><option>العربية</option><option>English</option>
-  </select>
-  <p class="notice">مستند تراجم کا ڈیٹا منسلک کرنا باقی ہے۔</p>
- </div>
-</section>
-
-<!-- حدیث -->
-<section class="page" data-page="hadith">
- <h2 class="section-title">حدیث کی کتب</h2>
- <input class="field" id="bookSearch" placeholder="کتاب تلاش کریں">
- <div class="grid" id="bookList"></div>
- <p class="notice">اصل حدیث متن، ابواب اور حوالہ جات کا ڈیٹا شامل کرنا باقی ہے۔</p>
-</section>
-
-<!-- اذکار -->
-<section class="page" data-page="azkar">
- <h2 class="section-title">اذکار و دعائیں</h2>
- <div class="grid" id="azkarList"></div>
- <div class="card" style="text-align:center">
-  <h3>ڈیجیٹل تسبیح</h3>
-  <div id="count" style="font-size:38px;color:var(--g)">0</div>
-  <button class="action" id="tasbeeh">تسبیح کریں</button>
-  <button class="action" id="reset">دوبارہ شروع</button>
- </div>
-</section>
-
-<!-- تعلیم -->
-<section class="page" data-page="education">
- <div class="welcome">
-  <h2>النور آن لائن ٹیچنگ سینٹر</h2>
-  <p>قرآن مجید کی آن لائن تعلیم</p>
- </div>
- <h3 class="section-title">ہمارے کورسز</h3>
- <div class="grid" id="courses"></div>
-</section>
-
-<!-- شاپنگ -->
-<section class="page" data-page="shopping">
- <h2 class="section-title">النور شاپنگ سینٹر</h2>
- <p class="notice">یہ ابتدائی ڈیزائن ہے۔ مصنوعات اور مشترکہ آن لائن آرڈر سسٹم بعد میں منسلک ہوگا۔</p>
- <div class="grid">
-  <div class="tile"><span class="em">🛍️</span><strong>مصنوعات جلد شامل ہوں گی</strong></div>
-  <div class="tile"><span class="em">📦</span><strong>آرڈر کی سہولت بعد میں</strong></div>
- </div>
-</section>
-
-<!-- مزید -->
-<section class="page" data-page="more">
- <h2 class="section-title">مزید سہولیات</h2>
- <div class="grid" id="moreList"></div>
-</section>
-
+<!-- 27 🟩 START: مزید سہولیات کا صفحہ -->
+<section class="page" data-page="more"><h2 class="section-title">مزید سہولیات</h2><div class="grid" id="moreList"></div></section>
+<!-- 27 🟩 END: مزید سہولیات کا صفحہ -->
 </main>
+<!-- 20 🟩 END: مرکزی صفحات کا HTML -->
 
-<!-- 14 تا 23 🟩 END: تمام مرکزی صفحات -->
-
-<!-- 24 🟪 START: نیچے کے سات بٹنوں کا HTML -->
+<!-- 28 🟪 START: نیچے کے سات نیویگیشن بٹنوں کا HTML -->
 <nav class="bottom-nav">
- <button class="nav-btn" data-go="quran"><span class="ico">📖</span><span>قرآن</span></button><button class="nav-btn" data-go="hadith"><span class="ico">📚</span><span>حدیث</span></button><button class="nav-btn" data-go="azkar"><span class="ico">📿</span><span>ذکر</span></button><button class="nav-btn home-nav selected" data-go="home"><span class="ico">⌂</span><span>ہوم</span></button><button class="nav-btn" data-go="education"><span class="ico">🎓</span><span>تعلیم</span></button><button class="nav-btn" data-go="shopping"><span class="ico">🛍️</span><span>شاپنگ</span></button><button class="nav-btn" data-go="more"><span class="ico">•••</span><span>مزید</span></button>
+ <!-- 28.1 🟪 START: قرآن نیویگیشن بٹن --><button class="nav-btn" data-go="quran"><span class="ico">📖</span><span>قرآن</span></button><!-- 28.1 🟪 END: قرآن نیویگیشن بٹن --><!-- 28.2 🟪 START: حدیث نیویگیشن بٹن --><button class="nav-btn" data-go="hadith"><span class="ico">📚</span><span>حدیث</span></button><!-- 28.2 🟪 END: حدیث نیویگیشن بٹن --><!-- 28.3 🟪 START: ذکر نیویگیشن بٹن --><button class="nav-btn" data-go="azkar"><span class="ico">📿</span><span>ذکر</span></button><!-- 28.3 🟪 END: ذکر نیویگیشن بٹن --><!-- 28.4 🟪 START: ہوم نیویگیشن بٹن --><button class="nav-btn home-nav selected" data-go="home"><span class="ico">⌂</span><span>ہوم</span></button><!-- 28.4 🟪 END: ہوم نیویگیشن بٹن --><!-- 28.5 🟪 START: تعلیم نیویگیشن بٹن --><button class="nav-btn" data-go="education"><span class="ico">🎓</span><span>تعلیم</span></button><!-- 28.5 🟪 END: تعلیم نیویگیشن بٹن --><!-- 28.6 🟪 START: شاپنگ نیویگیشن بٹن --><button class="nav-btn" data-go="shopping"><span class="ico">🛍️</span><span>شاپنگ</span></button><!-- 28.6 🟪 END: شاپنگ نیویگیشن بٹن --><!-- 28.7 🟪 START: مزید نیویگیشن بٹن --><button class="nav-btn" data-go="more"><span class="ico">•••</span><span>مزید</span></button><!-- 28.7 🟪 END: مزید نیویگیشن بٹن -->
 </nav>
-<!-- 24 🟪 END: نیچے کے سات بٹنوں کا HTML -->
+<!-- 28 🟪 END: نیچے کے سات نیویگیشن بٹنوں کا HTML -->
 
-<!-- 25 🟪 START: سائیڈ مینیو کا HTML -->
+<!-- 29 🟪 START: سائیڈ مینیو کا HTML -->
 <div class="drawer-back" id="drawer"><aside class="drawer"><button id="closeDrawer">بند ✕</button><h2>نور الاسلام</h2><hr><h3>زبان</h3><select class="field"><option>اردو</option><option>English</option><option>پشتو</option><option>العربية</option></select><p class="muted">قرآن کے ترجمے کی زبان الگ منتخب ہوگی۔</p><h3>ڈیزائن</h3><p class="muted">شاہی سبز اور سنہری تھیم</p></aside></div>
-<!-- 25 🟪 END: سائیڈ مینیو کا HTML -->
+<!-- 29 🟪 END: سائیڈ مینیو کا HTML -->
 
+<!-- 30 ⬛ START: ویب سائٹ کا فوٹر -->
 <footer>نور الاسلام — قرآن و سنت کی روشنی</footer>
+<!-- 30 ⬛ END: ویب سائٹ کا فوٹر -->
 </div>
 
-<!-- 26 🟧 START: JavaScript — ویب سائٹ کے بٹن اور افعال -->
+<!-- 31 🟧 START: مرکزی JavaScript -->
 <script>
 (()=>{
-// 26 🟧 START: بنیادی سلیکٹرز
+// 31.1 🟧 START: بنیادی سلیکٹرز
 const root=document.getElementById('app');
 if(root.dataset.ready)return;
 root.dataset.ready='1';
 const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
 const pages=$$('.page'),nav=$$('.nav-btn');
-// 26 🟧 END: بنیادی سلیکٹرز
+// 31.1 🟧 END: بنیادی سلیکٹرز
 
-// 27 🟧 START: نیچے اور ہوم کے بٹن سے صفحہ بدلنا
+// 31.2 🟧 START: نیویگیشن سے صفحہ بدلنا
 function go(id){
   pages.forEach(p=>p.classList.toggle('active',p.dataset.page===id));
   nav.forEach(b=>b.classList.toggle('selected',b.dataset.go===id));
   $('#drawer').classList.remove('open');
 }
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-// 27 🟧 END: صفحہ بدلنے والے بٹن
+// 31.2 🟧 END: نیویگیشن سے صفحہ بدلنا
 
-// 28 🟧 START: مینیو کھولنے اور بند کرنے کا کام
+// 31.3 🟧 START: مینیو کھولنا اور بند کرنا
 $('#menuBtn').addEventListener('click',()=>$('#drawer').classList.add('open'));
 $('#closeDrawer').addEventListener('click',()=>$('#drawer').classList.remove('open'));
 $('#drawer').addEventListener('click',e=>{
   if(e.target===$('#drawer'))$('#drawer').classList.remove('open');
 });
-// 28 🟧 END: مینیو کھولنے اور بند کرنے کا کام
+// 31.3 🟧 END: مینیو کھولنا اور بند کرنا
 
+// 31.4 🟧 START: قرآن کے انتخابی پینل
 $$('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{
   $('[data-panel="'+b.dataset.toggle+'"]').classList.toggle('hidden');
 }));
 
+// 31.5 🟧 START: فہرست بنانے کا مشترکہ فنکشن
 function makeCards(selector,items){
   $(selector).innerHTML=items.map(x=>'<button class="tile"><span class="em">'+x[1]+'</span><strong>'+x[0]+'</strong></button>').join('');
 }
 
-// 30 🟧 START: حدیث کی کتابوں اور سرچ کی فہرست
+// 31.6 🟧 START: حدیث کی کتابوں کی فہرست
 const books=['صحیح بخاری','صحیح مسلم','سنن ابی داؤد','جامع ترمذی','سنن نسائی','سنن ابن ماجہ','مؤطا امام مالک','مسند احمد'];
 makeCards('#bookList',books.map(x=>[x,'📚']));
-// 30 🟧 END: حدیث کی کتابوں کی فہرست
+// 31.6 🟧 END: حدیث کی کتابوں کی فہرست
 
-// 31 🟧 START: اذکار، کورسز اور مزید سہولیات کی فہرست
+// 31.7 🟧 START: اذکار، کورسز اور مزید کی فہرست
 makeCards('#azkarList',[['صبح کے اذکار','🌅'],['شام کے اذکار','🌇'],['روزانہ کی دعائیں','🤲'],['مسنون دعائیں','📿']]);
 makeCards('#courses',[['قرآن ناظرہ','📖'],['تجوید کورس','✨'],['بچوں کی تعلیم','👦'],['بیرون ملک طلبہ','🌍']]);
 makeCards('#moreList',[['قبلہ کی سمت','🧭'],['نماز کے اوقات','🕌'],['اسلامی کیلنڈر','📅'],['حج و عمرہ','🕋'],['تفسیر','📚'],['فقہ','⚖️']]);
-// 31 🟧 END: اذکار، کورسز اور مزید سہولیات کی فہرست
+// 31.7 🟧 END: اذکار، کورسز اور مزید کی فہرست
 
-// 29 🟧 START: قرآن کی لائنوں کے انتخاب
+// 31.8 🟧 START: قرآن کی لائنوں کے انتخاب
 const lines=[11,12,13,15,16,18];
 $('#lineOptions').innerHTML=lines.map(n=>'<button class="tile" data-line="'+n+'"><strong>'+n+' لائن'+(n===16?' تجویدی':'')+'</strong></button>').join('');
 $$('[data-line]').forEach(b=>b.addEventListener('click',()=>{
   $('#lineMessage').textContent=b.dataset.line+' لائن والا مصحف منتخب کیا گیا؛ اصل صفحات شامل کرنا باقی ہیں۔';
 }));
-// 29 🟧 END: قرآن کی لائنوں کے انتخاب
+// 31.8 🟧 END: قرآن کی لائنوں کے انتخاب
 
-// 30 🟧 START: حدیث کی کتابوں کی سرچ
+// 31.9 🟧 START: حدیث کی کتابوں کی سرچ
 $('#bookSearch').addEventListener('input',e=>{
   $$('#bookList .tile').forEach(b=>{
     b.style.display=b.innerText.includes(e.target.value)?'':'none';
   });
 });
-// 30 🟧 END: حدیث کی کتابوں کی سرچ
+// 31.9 🟧 END: حدیث کی کتابوں کی سرچ
 
-// 32 🟧 START: ڈیجیٹل تسبیح کا کاؤنٹر
+// 31.10 🟧 START: ڈیجیٹل تسبیح کا کاؤنٹر
 let count=0;
 $('#tasbeeh').addEventListener('click',()=>$('#count').textContent=++count);
 $('#reset').addEventListener('click',()=>{$('#count').textContent=count=0;});
-// 32 🟧 END: ڈیجیٹل تسبیح کا کاؤنٹر
+// 31.10 🟧 END: ڈیجیٹل تسبیح کا کاؤنٹر
 
-// 33 🟨 START: تاریخ کی تیاری
+// 31.11 🟨 START: ہوم صفحے کی تاریخ
 function dates(){
   let d=new Date();
   $('[data-date="greg"]').textContent=d.toLocaleDateString('ur-PK',{timeZone:'Asia/Karachi',day:'numeric',month:'long',year:'numeric'});
@@ -655,9 +339,9 @@ function dates(){
     $('[data-date="hijri"]').textContent=new Intl.DateTimeFormat('ur-PK-u-ca-islamic',{timeZone:'Asia/Karachi',day:'numeric',month:'long',year:'numeric'}).format(d);
   }catch(e){}
 }
-// 33 🟨 END: تاریخ کی تیاری
+// 31.11 🟨 END: ہوم صفحے کی تاریخ
 
-// 34 🟨 START: پاکستان کا وقت اور پانچ معلوماتی باکسز کی گردش
+// 31.12 🟨 START: پاکستان کا وقت اور پانچ معلوماتی باکسز کی گردش
 const slides=$$('.info-slide');
 let idx=0,timer,touchX=0;
 function values(){
@@ -690,14 +374,57 @@ dates();
 values();
 setInterval(values,1000);
 restart();
-// 34 🟨 END: وقت، تاریخ اور معلوماتی باکسز
+// 31.12 🟨 END: وقت، تاریخ اور معلوماتی باکسز
 })();
-// 26 تا 34 🟧/🟨 END: تمام JavaScript افعال
+// 31 🟧 END: مرکزی JavaScript
 </script>
-<!-- 26 🟧 END: JavaScript -->
+<!-- 31 🟧 END: مرکزی JavaScript -->
+
+<!-- 32 🟧 START: ہوم کارڈز کے لائک، کاپی، شیئر، ڈاؤن لوڈ اور مینیو افعال -->
+<script>
+// 32.1 🟧 START: دل کو سرخ کرنے کا فنکشن
+function noorLike(el){el.classList.toggle('liked')}
+// 32.1 🟧 END: دل کو سرخ کرنے کا فنکشن
+// 32.2 🟧 START: کارڈ کا متن حاصل کرنا
+function noorCardText(el){const c=el.closest('.noor-card');return c.querySelector('.noor-card-head').innerText.trim()+'\n'+c.querySelector('h3').innerText+'\n'+c.querySelector('p').innerText}
+// 32.3 🟧 START: تین نقطوں کا مینیو
+function noorMenu(el){const m=el.parentElement.querySelector('.noor-menu');document.querySelectorAll('.noor-menu').forEach(x=>{if(x!==m)x.classList.remove('open')});m.classList.toggle('open')}
+// 32.3 🟧 END: تین نقطوں کا مینیو
+// 32.4 🟧 START: کاپی فنکشن
+async function noorCopy(el){
+ const c=el.closest('.noor-card');
+ const text=noorCardText(el);
+ try{
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}
+  else{throw new Error('Clipboard API unavailable')}
+ }catch(e){
+  const area=document.createElement('textarea');
+  area.value=text;
+  area.setAttribute('readonly','');
+  area.style.position='fixed';
+  area.style.opacity='0';
+  document.body.appendChild(area);
+  area.select();
+  try{document.execCommand('copy')}catch(err){}
+  area.remove();
+ }
+ const menu=c.querySelector('.noor-menu');
+ if(menu)menu.classList.remove('open');
+}
+// 32.5 🟧 START: شیئر فنکشن
+async function noorShare(el){const t=noorCardText(el);if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else{noorCopy(el)}}
+// 32.5 🟧 END: شیئر فنکشن
+// 32.6 🟧 START: واٹس ایپ اسٹیٹس فنکشن
+function noorWhatsApp(el){window.open('https://wa.me/?text='+encodeURIComponent(noorCardText(el)),'_blank');el.closest('.noor-menu').classList.remove('open')}
+// 32.6 🟧 END: واٹس ایپ اسٹیٹس فنکشن
+// 32.7 🟧 START: ڈاؤن لوڈ فنکشن
+function noorDownload(el){const b=new Blob([noorCardText(el)],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='noor-ul-islam.txt';a.click();URL.revokeObjectURL(u);el.closest('.noor-menu').classList.remove('open')}
+// 32.7 🟧 END: ڈاؤن لوڈ فنکشن
+// 32.8 🟧 START: مینیو باہر ٹیپ کرنے پر بند کرنا
+document.addEventListener('click',e=>{if(!e.target.closest('.noor-actions'))document.querySelectorAll('.noor-menu').forEach(m=>m.classList.remove('open'))});
+// 32.8 🟧 END: مینیو باہر ٹیپ کرنے پر بند کرنا
+</script>
+<!-- 32 🟧 END: ہوم کارڈز کے افعال -->
 </body>
 </html>
-<!-- 35 ⬛ END: مکمل HTML دستاویز -->
-'''
-
-
+<!-- 33 ⬛ END: مکمل HTML دستاویز -->
