@@ -265,144 +265,173 @@ main{padding:15px 13px}.page{display:none;animation:fade .2s ease}.page.active{d
 </section>
 <!-- 21 🟩 END: ہوم صفحہ -->
 
-<!-- 22 🟩 START: قرآن مجید کا صفحہ -->
+<!-- 22 🟩 START: قرآن مجید اور چار قرآنی باکسوں کا مکمل نظام -->  <style>  
+.noor-quran-section{  
+  direction:rtl;  
+  padding:10px;  
+  width:100%;  
+  box-sizing:border-box;  
+}  
+.noor-quran-box{  
+  width:100%;  
+  min-height:125px;  
+  background:#064b35;  
+  border:2px solid #d6b45f;  
+  border-radius:18px;  
+  box-sizing:border-box;  
+  text-align:center;  
+  padding:18px 10px;  
+  margin-bottom:12px;  
+}  
+.noor-quran-box h3{  
+  color:#d6b45f;  
+  font-size:20px;  
+  margin:0;  
+}  
+.noor-quran-button{  
+  background:#d6b45f;  
+  color:#064b35;  
+  border:0;  
+  border-radius:7px;  
+  padding:3px 10px;  
+  font-size:12px;  
+  font-weight:bold;  
+  margin-top:18px;  
+}  
+.noor-purpose-box{  
+  width:100%;  
+  min-height:55px;  
+  background:#d6b45f;  
+  border-radius:15px;  
+  box-sizing:border-box;  
+  text-align:center;  
+  padding:12px 5px;  
+  margin-bottom:12px;  
+}  
+.noor-purpose-box h3{  
+  color:#064b35;  
+  font-size:18px;  
+  margin:0;  
+}  
+  
+/* 22.1 🟩 چار قرآنی باکسوں کا ڈیزائن */  
+.quran-options-grid{  
+  display:grid;  
+  grid-template-columns:repeat(2,minmax(0,1fr));  
+  gap:14px;  
+  padding:12px;  
+  direction:rtl;  
+}  
+.quran-option{  
+  width:100%;  
+  aspect-ratio:1 / 1;  
+  background:#033b2b !important;  
+  color:#fff !important;  
+  border:2px solid #d6b45f !important;  
+  border-radius:17px;  
+  box-shadow:0 4px 9px #0003;  
+  display:flex;  
+  flex-direction:column;  
+  align-items:center;  
+  justify-content:center;  
+  gap:15px;  
+  padding:8px 3px;  
+  margin:0;  
+  -webkit-appearance:none;  
+  appearance:none;  
+}  
+.quran-option strong{  
+  color:#fff;  
+  font-size:14px;  
+  white-space:nowrap;  
+  font-weight:bold;  
+}  
+.quran-book{  
+  width:58px;  
+  height:48px;  
+  background:linear-gradient(90deg,#06452f 48%,#0b704d 50%);  
+  border:2px solid #d6b45f;  
+  border-radius:6px;  
+  display:flex;  
+  align-items:center;  
+  justify-content:center;  
+  color:#e8c76d;  
+  font-size:27px;  
+  box-shadow:0 4px 0 #a8873e;  
+}  
+.quran-back-button{  
+  display:block;  
+  width:100%;  
+  margin:12px auto;  
+  padding:12px;  
+  border:1px solid #d6b45f;  
+  border-radius:12px;  
+  background:#064b35;  
+  color:white;  
+  font-weight:bold;  
+  font-size:16px;  
+}  
+</style>  <!-- اصل قرآن مجید کا مرکزی صفحہ -->  <section class="page" data-page="quran">  
+<h2 class="section-title">قرآن مجید</h2>  <div class="noor-quran-section">    <div class="noor-quran-box">  
+    <h3>قرآن مجید پڑھیں</h3>  
+    <button class="noor-quran-button"  
+      onclick="noorQuranOpen()">پڑھیں</button>  
+  </div>    <div class="noor-purpose-box">  
+    <h3>نور الاسلام کا مقصد</h3>  
+  </div>    <div class="noor-quran-box">  
+    <h3>ترجمے والا قرآن مجید پڑھیں</h3>  
+    <button class="noor-quran-button"  
+      data-toggle="qtrans">پڑھیں</button>  
+  </div>  </div>  <div class="card hidden" data-panel="qtrans">  
+  <h3>ترجمے کی زبان</h3>  
+  <select class="field">  
+    <option>اردو</option>  
+    <option>پشتو</option>  
+    <option>العربية</option>  
+    <option>English</option>  
+  </select>  
+  <p class="notice">مستند تراجم کا ڈیٹا منسلک کرنا باقی ہے۔</p>  
+</div>  
+</section>  <!-- چار قرآنی باکسوں کا الگ صفحہ -->  <section class="page" data-page="quran-options">  <h2 class="section-title">قرآن مجید پڑھیں</h2>  <div class="quran-options-grid">    <button class="quran-option" type="button">  
+    <span class="quran-book">۞</span>  
+    <strong>15 لائنوں والا قرآن مجید</strong>  
+  </button>    <button class="quran-option" type="button">  
+    <span class="quran-book">۞</span>  
+    <strong>16 لائنوں والا قرآن مجید</strong>  
+  </button>    <button class="quran-option" type="button">  
+    <span class="quran-book">۞</span>  
+    <strong>13 لائنوں والا قرآن مجید</strong>  
+  </button>    <button class="quran-option" type="button">  
+    <span class="quran-book">۞</span>  
+    <strong>14 لائنوں والا قرآن مجید</strong>  
+  </button>  </div>  <button class="quran-back-button"  
+onclick="noorQuranBack()">واپس جائیں</button>
 
-<style>
-.noor-quran-section{
-  direction:rtl;
-  padding:10px;
-  width:100%;
-  box-sizing:border-box;
-}
-.noor-quran-box{
-  width:100%;
-  min-height:125px;
-  background:#064b35;
-  border:2px solid #d6b45f;
-  border-radius:18px;
-  box-sizing:border-box;
-  text-align:center;
-  padding:18px 10px;
-  margin-bottom:12px;
-}
-.noor-quran-box h3{
-  color:#d6b45f;
-  font-size:20px;
-  margin:0;
-}
-.noor-quran-button{
-  background:#d6b45f;
-  color:#064b35;
-  border:0;
-  border-radius:7px;
-  padding:3px 10px;
-  font-size:12px;
-  font-weight:bold;
-  margin-top:18px;
-}
-.noor-purpose-box{
-  width:100%;
-  min-height:55px;
-  background:#d6b45f;
-  border-radius:15px;
-  box-sizing:border-box;
-  text-align:center;
-  padding:12px 5px;
-  margin-bottom:12px;
-}
-.noor-purpose-box h3{
-  color:#064b35;
-  font-size:18px;
-  margin:0;
-}
-/* 22.2 🟩 START: چار قرآنی باکسوں کا ڈیزائن */
-
-.quran-options-grid{
-  display:grid !important;
-  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  gap:12px !important;
-  padding:12px !important;
-  direction:rtl;
-}
-
-.quran-option{
-  aspect-ratio:1/1 !important;
-  background:#033b2b !important;
-  color:#fff !important;
-  border:2px solid #d6b45f !important;
-  border-radius:16px !important;
-  display:flex !important;
-  flex-direction:column !important;
-  justify-content:center !important;
-  align-items:center !important;
-  gap:14px !important;
-  padding:8px 4px !important;
-}
-
-.quran-option strong{
-  color:#fff !important;
-  font-size:14px !important;
-  white-space:nowrap !important;
-}
-
-.quran-book{
-  width:55px;
-  height:43px;
-  background:linear-gradient(90deg,#07543b 48%,#0b704d 50%);
-  border:2px solid #d6b45f;
-  border-radius:5px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  color:#e8c76d;
-  font-size:25px;
-  box-shadow:0 4px 0 #a8873e;
-}
-
-/* 22.2 🟩 END: چار قرآنی باکسوں کا ڈیزائن */
-</style>
-
-<section class="page" data-page="quran">
-<h2 class="section-title">قرآن مجید</h2>
-
-<div class="noor-quran-section">
-
-<div class="noor-quran-box">
-<h3>قرآن مجید پڑھیں</h3>
-<button class="noor-quran-button" data-toggle="qread">پڑھیں</button>
-</div>
-<div class="noor-purpose-box">
-<h3>نور الاسلام کا مقصد</h3>
-</div>
-
-<div class="noor-quran-box">
-<h3>ترجمے والا قرآن مجید پڑھیں</h3>
-<button class="noor-quran-button" data-toggle="qtrans">پڑھیں</button>
-</div>
-
-</div>
-
-<div class="card hidden" data-panel="qread">
-<h3>مصحف کی لائنیں منتخب کریں</h3>
-<div class="grid" id="lineOptions"></div>
-<p class="notice" id="lineMessage">اصل صفحات اور تجویدی رنگ مستند ماخذ سے شامل کرنا باقی ہیں۔</p>
-</div>
-
-<div class="card hidden" data-panel="qtrans">
-<h3>ترجمے کی زبان</h3>
-<select class="field">
-<option>اردو</option>
-<option>پشتو</option>
-<option>العربية</option>
-<option>English</option>
-</select>
-<p class="notice">مستند تراجم کا ڈیٹا منسلک کرنا باقی ہے۔</p>
-</div>
-</section>
-
-<!-- 22 🟩 END: قرآن مجید کا صفحہ -->
-
-
+</section>  <script>  
+// 22.2 🟩 قرآن کے الگ صفحے پر جانے کا نظام  
+  
+function noorQuranOpen(){  
+  document.querySelectorAll('.page').forEach(function(p){  
+    p.classList.remove('active');  
+  });  
+  
+  document.querySelector('[data-page="quran-options"]')  
+    .classList.add('active');  
+  
+  window.scrollTo(0,0);  
+}  
+  
+function noorQuranBack(){  
+  document.querySelectorAll('.page').forEach(function(p){  
+    p.classList.remove('active');  
+  });  
+  
+  document.querySelector('[data-page="quran"]')  
+    .classList.add('active');  
+  
+  window.scrollTo(0,0);  
+}  
+</script>  <!-- 22 🟩 END: قرآن مجید اور چار قرآنی باکسوں کا مکمل نظام -->  
 
 <!-- 23 🟩 START: حدیث کی کتب کا صفحہ -->
 <section class="page" data-page="hadith"><h2 class="section-title">حدیث کی کتب</h2><input class="field" id="bookSearch" placeholder="کتاب تلاش کریں"><div class="grid" id="bookList"></div><p class="notice">اصل حدیث متن، ابواب اور حوالہ جات کا ڈیٹا شامل کرنا باقی ہے۔</p></section>
