@@ -264,9 +264,100 @@ main{padding:15px 13px}.page{display:none;animation:fade .2s ease}.page.active{d
  <!-- 21.3 🟩 END: پانچ روزانہ ہوم کارڈز -->
 </section>
 <!-- 21 🟩 END: ہوم صفحہ -->
-!-- 22 🟩 START: قرآن مجید کا صفحہ -->
-<section class="page" data-page="quran"><h2 class="section-title">قرآن مجید</h2><div class="grid"><button class="tile" data-toggle="qread"><span class="em">📖</span><strong>قرآن مجید پڑھیں</strong></button><button class="tile" data-toggle="qtrans"><span class="em">🌙</span><strong>ترجمہ منتخب کریں</strong></button></div><div class="card hidden" data-panel="qread"><h3>مصحف کی لائنیں منتخب کریں</h3><div class="grid" id="lineOptions"></div><p class="notice" id="lineMessage">اصل صفحات اور تجویدی رنگ مستند ماخذ سے شامل کرنا باقی ہیں۔</p></div><div class="card hidden" data-panel="qtrans"><h3>ترجمے کی زبان</h3><select class="field"><option>اردو</option><option>پشتو</option><option>العربية</option><option>English</option></select><p class="notice">مستند تراجم کا ڈیٹا منسلک کرنا باقی ہے۔</p></div></section>
+
+<!-- 22 🟩 START: قرآن مجید کا صفحہ -->
+
+<style>
+.noor-quran-section{
+  direction:rtl;
+  padding:10px;
+  width:100%;
+  box-sizing:border-box;
+}
+.noor-quran-box{
+  width:100%;
+  min-height:125px;
+  background:#064b35;
+  border:2px solid #d6b45f;
+  border-radius:18px;
+  box-sizing:border-box;
+  text-align:center;
+  padding:18px 10px;
+  margin-bottom:12px;
+}
+.noor-quran-box h3{
+  color:#d6b45f;
+  font-size:20px;
+  margin:0;
+}
+.noor-quran-button{
+  background:#d6b45f;
+  color:#064b35;
+  border:0;
+  border-radius:7px;
+  padding:3px 10px;
+  font-size:12px;
+  font-weight:bold;
+  margin-top:18px;
+}
+.noor-purpose-box{
+  width:100%;
+  min-height:55px;
+  background:#d6b45f;
+  border-radius:15px;
+  box-sizing:border-box;
+  text-align:center;
+  padding:12px 5px;
+  margin-bottom:12px;
+}
+.noor-purpose-box h3{
+  color:#064b35;
+  font-size:18px;
+  margin:0;
+}
+</style>
+
+<section class="page" data-page="quran">
+<h2 class="section-title">قرآن مجید</h2>
+
+<div class="noor-quran-section">
+
+<div class="noor-quran-box">
+<h3>قرآن مجید پڑھیں</h3>
+<button class="noor-quran-button" data-toggle="qread">پڑھیں</button>
+</div>
+
+<div class="noor-purpose-box">
+<h3>نور الاسلام کا مقصد</h3>
+</div>
+
+<div class="noor-quran-box">
+<h3>ترجمے والا قرآن مجید پڑھیں</h3>
+<button class="noor-quran-button" data-toggle="qtrans">پڑھیں</button>
+</div>
+
+</div>
+
+<div class="card hidden" data-panel="qread">
+<h3>مصحف کی لائنیں منتخب کریں</h3>
+<div class="grid" id="lineOptions"></div>
+<p class="notice" id="lineMessage">اصل صفحات اور تجویدی رنگ مستند ماخذ سے شامل کرنا باقی ہیں۔</p>
+</div>
+
+<div class="card hidden" data-panel="qtrans">
+<h3>ترجمے کی زبان</h3>
+<select class="field">
+<option>اردو</option>
+<option>پشتو</option>
+<option>العربية</option>
+<option>English</option>
+</select>
+<p class="notice">مستند تراجم کا ڈیٹا منسلک کرنا باقی ہے۔</p>
+</div>
+</section>
+
 <!-- 22 🟩 END: قرآن مجید کا صفحہ -->
+
 
 
 <!-- 23 🟩 START: حدیث کی کتب کا صفحہ -->
