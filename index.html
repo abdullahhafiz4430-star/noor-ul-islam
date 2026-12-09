@@ -190,19 +190,143 @@ main{padding:15px 13px}.page{display:none;animation:fade .2s ease}.page.active{d
 /* 16.2 🟩 END */
 /* 16 🟪 END: ڈراور اور فوٹر کا CSS */
 
+/* 17 🟩 START: پانچ منظور شدہ ہوم کارڈز — تھیم کے مطابق CSS */
+.noor-daily-cards{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding:10px;
+  direction:rtl;
+}
 
-/* 17 🟩 START: پانچ منظور شدہ ہوم کارڈز — CSS */
-.noor-daily-cards{display:flex;flex-direction:column;gap:14px;padding:10px;direction:rtl}
-.noor-card{background:#fffaf0;border:2px solid #c9a34a;border-radius:16px;padding:12px;text-align:center;position:relative;color:#174d32;box-sizing:border-box}
-.noor-card-head{width:84%;margin:0 auto 12px;min-height:38px;background:#075b35;border:3px solid #c9a34a;border-radius:25px;color:white;display:flex;align-items:center;justify-content:center;position:relative;padding:5px 32px;box-sizing:border-box;font-size:16px;font-weight:bold}
-.noor-heart{position:absolute;left:10px;width:23px;height:23px;cursor:pointer}.noor-heart svg{width:100%;height:100%;fill:none;stroke:white;stroke-width:2}.noor-heart.liked svg{fill:#ff2020;stroke:#ff2020}
-.noor-card h3{margin:8px 0;font-size:17px;color:#075b35}.noor-card p{margin:12px 4px;color:#333;font-size:15px;line-height:1.8}
-.noor-actions{display:flex;justify-content:flex-start;align-items:center;gap:8px;margin-top:8px;position:relative;direction:rtl;width:100%}
-.noor-actions>button{flex:0 0 17px;width:17px;height:17px;padding:0;border:none;background:transparent;color:#075b35;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.noor-actions svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.noor-menu{display:none;position:absolute;bottom:24px;right:0;z-index:20;background:#171717;border-radius:8px;min-width:135px;padding:4px 0;box-shadow:0 3px 12px #0005}.noor-menu.open{display:block}
-.noor-menu button{display:block;width:100%;border:0;background:none;color:white;font-size:13px;text-align:right;padding:8px 10px;cursor:pointer}
-/* 17 🟩 END: پانچ منظور شدہ ہوم کارڈز — CSS */
+.noor-card{
+  background:var(--cream);
+  border:2px solid var(--gold);
+  border-radius:16px;
+  padding:12px;
+  text-align:center;
+  position:relative;
+  color:var(--ink);
+  box-sizing:border-box;
+}
+
+.noor-card-head{
+  width:84%;
+  margin:0 auto 12px;
+  min-height:38px;
+  background:var(--g);
+  border:3px solid var(--gold);
+  border-radius:25px;
+  color:#ffffff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  padding:5px 32px;
+  box-sizing:border-box;
+  font-size:16px;
+  font-weight:bold;
+}
+
+.noor-heart{
+  position:absolute;
+  left:10px;
+  width:23px;
+  height:23px;
+  cursor:pointer;
+}
+
+.noor-heart svg{
+  width:100%;
+  height:100%;
+  fill:none;
+  stroke:#ffffff;
+  stroke-width:2;
+}
+
+.noor-heart.liked svg{
+  fill:#ff2020;
+  stroke:#ff2020;
+}
+
+.noor-card h3{
+  margin:8px 0;
+  font-size:17px;
+  color:var(--g);
+}
+
+.noor-card p{
+  margin:12px 4px;
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.8;
+}
+
+.noor-actions{
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+  gap:8px;
+  margin-top:8px;
+  position:relative;
+  direction:rtl;
+  width:100%;
+}
+
+.noor-actions>button{
+  flex:0 0 17px;
+  width:17px;
+  height:17px;
+  padding:0;
+  border:none;
+  background:transparent;
+  color:var(--g);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+.noor-actions svg{
+  width:13px;
+  height:13px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.noor-menu{
+  display:none;
+  position:absolute;
+  bottom:24px;
+  right:0;
+  z-index:20;
+  background:var(--deep);
+  border-radius:8px;
+  min-width:135px;
+  padding:4px 0;
+  box-shadow:0 3px 12px #0005;
+}
+
+.noor-menu.open{
+  display:block;
+}
+
+.noor-menu button{
+  display:block;
+  width:100%;
+  border:0;
+  background:none;
+  color:#ffffff;
+  font-size:13px;
+  text-align:right;
+  padding:8px 10px;
+  cursor:pointer;
+}
+
+/* 17 🟩 END: پانچ منظور شدہ ہوم کارڈز — تھیم کے مطابق CSS */
 
 /* 18 🟩 START: تھیمز کی اسکرین کا ڈیزائن */
 .noor-themes-page{
