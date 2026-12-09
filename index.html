@@ -778,6 +778,136 @@ document.addEventListener('click',e=>{if(!e.target.closest('.noor-actions'))docu
 <script>
 
 
+<!-- 33 🟩 START: نئی 10 منظور شدہ تھیمز -->
+<script>
+
+// 33.1 صرف 10 تھیمز
+const noorThemes = [
+ ['green','شاہی سبز','#07543b','#d6b45f','#fbf7e9','#193c2e','#ffffff'],
+ ['black','کالا، براؤن، کانسی','#171717','#b87945','#49301f','#fff3e5','#ffffff'],
+ ['blue','نیلا، آسمانی، سلور','#123b68','#70c7e8','#c7d4df','#17334a','#ffffff'],
+ ['orange','اورنج، کریم، براؤن','#d66b20','#f3d7a5','#f6e5c9','#4b2b1b','#ffffff'],
+ ['pink','پنک، جامنی، سلور','#a83f70','#c7c7d1','#4a245f','#ffffff','#ffffff'],
+ ['turquoise','فیروزی، نیلا، ڈارک گرے','#087f83','#2585b8','#343b42','#ffffff','#ffffff'],
+ ['red','سرخ، میرون، گرے','#8f2635','#b92d3d','#55565b','#ffffff','#ffffff'],
+ ['purple','جامنی، گولڈ، کریم','#51266f','#d6b45f','#f4e7c6','#38264e','#ffffff'],
+ ['emerald','ایمرلڈ، برونز، ڈارک براؤن','#075b43','#b87945','#3b2a20','#ffffff','#ffffff'],
+ ['navy','نیوی بلیو، فیروزی، گولڈ','#14284c','#d6b45f','#075e70','#ffffff','#ffffff']
+];
+
+// 33.2 تھیم کے رنگ لگانا
+function noorApplyTheme(id){
+ const t=noorThemes.find(x=>x[0]===id)||noorThemes[0];
+ const root=document.documentElement;
+
+ root.style.setProperty('--g',t[2]);
+ root.style.setProperty('--deep',t[2]);
+ root.style.setProperty('--gold',t[3]);
+ root.style.setProperty('--cream',t[4]);
+ root.style.setProperty('--ink',t[5]);
+ root.style.setProperty('--line',t[3]);
+ root.style.setProperty('--accent',t[3]);
+ root.style.setProperty('--theme-page',t[4]);
+ root.style.setProperty('--theme-surface',t[4]);
+ root.style.setProperty('--theme-text',t[5]);
+ root.style.setProperty('--theme-on-primary',t[6]);
+
+ document.body.style.background=t[4];
+
+ try{
+  localStorage.setItem('noorTheme',t[0]);
+ }catch(e){}
+
+ document.querySelectorAll('.noor-theme-card').forEach(card=>{
+  const btn=card.querySelector('button');
+  if(btn){
+   btn.textContent=card.dataset.theme===t[0]
+    ?'منتخب شدہ ✓':'یہ تھیم لگائیں';
+  }
+ });
+}
+
+// 33.3 دس تھیمز کے باکس بنانا
+function noorBuildThemes(){
+ const area=document.getElementById('noorThemeChoices');
+ if(!area)return;
+
+ if(area.dataset.built==='yes')return;
+
+ area.innerHTML='';
+
+ noorThemes.forEach(t=>{
+  const card=document.createElement('div');
+  card.className='noor-theme-card';
+  card.dataset.theme=t[0];
+  card.style.background=t[2];
+  card.style.color=t[6];
+  card.style.borderColor=t[3];
+
+  const name=document.createElement('strong');
+  name.textContent=t[1];
+
+  const colors=document.createElement('div');
+  colors.style.display='flex';
+  colors.style.gap='7px';
+  colors.style.justifyContent='center';
+
+  [t[2],t[3],t[4]].forEach(color=>{
+   const swatch=document.createElement('span');
+   swatch.style.width='25px';
+   swatch.style.height='25px';
+   swatch.style.borderRadius='50%';
+   swatch.style.background=color;
+   swatch.style.border='1px solid #999';
+   colors.appendChild(swatch);
+  });
+
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.textContent='یہ تھیم لگائیں';
+  btn.style.background=t[3];
+  btn.style.color=t[5];
+  btn.onclick=()=>noorApplyTheme(t[0]);
+
+  card.appendChild(name);
+  card.appendChild(colors);
+  card.appendChild(btn);
+  area.appendChild(card);
+ });
+
+ area.dataset.built='yes';
+
+ let saved='green';
+ try{
+  saved=localStorage.getItem('noorTheme')||'green';
+ }catch(e){}
+ noorApplyTheme(saved);
+}
+
+// 33.4 مینیو میں تھیمز کھولنا اور بند کرنا
+function noorThemeOpen(){
+ const panel=document.getElementById('noorThemePanel');
+ if(!panel)return;
+
+ noorBuildThemes();
+
+ const open=panel.hidden;
+ panel.hidden=!open;
+ panel.style.display=open?'block':'none';
+}
+
+// 33.5 محفوظ تھیم دوبارہ لگانا
+(function(){
+ let saved='green';
+ try{
+  saved=localStorage.getItem('noorTheme')||'green';
+ }catch(e){}
+ noorApplyTheme(saved);
+})();
+
+</script>
+<!-- 33 🟩 END: نئی 10 منظور شدہ تھیمز -->
+
 </body>
 </html>
 <!-- 33 ⬛ END: مکمل HTML دستاویز -->
