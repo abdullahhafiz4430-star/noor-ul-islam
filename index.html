@@ -1183,19 +1183,26 @@ function noorThemeOpen(){
   Object.keys(translations).forEach(urdu=>{
     reverseTranslations[translations[urdu]] = urdu;
   });
+function translateText(text, language){
+  const trimmed = text.trim();
+  if(!trimmed) return text;
 
-  function translateText(text, language){
-    const trimmed = text.trim();
-    if(!trimmed) return text;
+  const dictionary = language === 'en'
+    ? translations
+    : reverseTranslations;
 
-    const dictionary = language === 'en'
-      ? translations
-      : reverseTranslations;
-
-    if(!dictionary[trimmed]) return text;
-
+  if(dictionary[trimmed]) {
     return text.replace(trimmed, dictionary[trimmed]);
   }
+
+  for(const key in dictionary){
+    if(trimmed.startsWith(key)){
+      return text.replace(key, dictionary[key]);
+    }
+  }
+
+  return text;
+}
 
   function translatePage(language){
     document.documentElement.lang = language;
