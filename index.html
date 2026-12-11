@@ -1098,6 +1098,155 @@ function noorThemeOpen(){
 </script>
 <!-- 33 🟩 END: نئی 10 منظور شدہ تھیمز -->
 
+<!-- 35 🟧 START: اردو اور English زبان تبدیل کرنے کا نظام -->
+<script>
+(function(){
+  const languageSelect = document.getElementById('noorLanguageSelect');
+  if(!languageSelect) return;
+
+  const translations = {
+    'نور الاسلام':'Noor-ul-Islam',
+    'مزید سہولیات':'More Services',
+    'قرآن':'Quran',
+    'حدیث':'Hadith',
+    'ذکر':'Azkar',
+    'ہوم':'Home',
+    'تعلیم':'Education',
+    'شاپنگ':'Shopping',
+    'مزید':'More',
+    'بند ✕':'Close ✕',
+    'زبان':'Language',
+    'تھیمز':'Themes',
+    'یہ تھیم لگائیں':'Apply Theme',
+    'منتخب شدہ ✓':'Selected ✓',
+    'نور الاسلام — قرآن و سنت کی روشنی':'Noor-ul-Islam — In the Light of Quran and Sunnah',
+    'حدیث کی کتب':'Hadith Books',
+    'کتاب تلاش کریں':'Search for a book',
+    'اذکار و دعائیں':'Azkar and Duas',
+    'ڈیجیٹل تسبیح':'Digital Tasbeeh',
+    'تسبیح کریں':'Count Tasbeeh',
+    'دوبارہ شروع':'Reset',
+    'النور آن لائن ٹیچنگ سینٹر':'Al-Noor Online Teaching Center',
+    'ہمارے کورسز':'Our Courses',
+    'النور شاپنگ سینٹر':'Al-Noor Shopping Center',
+    'قرآن مجید':'The Holy Quran',
+    'قرآن مجید پڑھیں':'Read the Holy Quran',
+    'پڑھیں':'Read',
+    'ترجمے والا قرآن مجید پڑھیں':'Read the Quran with Translation',
+    'ترجمے کی زبان':'Translation Language',
+    'واپس جائیں':'Go Back',
+    'نور الاسلام کا مقصد':'Our Purpose',
+    'صبح کے اذکار':'Morning Azkar',
+    'شام کے اذکار':'Evening Azkar',
+    'روزانہ کی دعائیں':'Daily Duas',
+    'مسنون دعائیں':'Prophetic Duas',
+    'قرآن ناظرہ':'Quran Reading',
+    'تجوید کورس':'Tajweed Course',
+    'بچوں کی تعلیم':'Children’s Education',
+    'بیرون ملک طلبہ':'Overseas Students',
+    'قبلہ کی سمت':'Qibla Direction',
+    'نماز کے اوقات':'Prayer Times',
+    'اسلامی کیلنڈر':'Islamic Calendar',
+    'حج و عمرہ':'Hajj and Umrah',
+    'تفسیر':'Tafsir',
+    'فقہ':'Islamic Jurisprudence',
+    'صحیح بخاری':'Sahih al-Bukhari',
+    'صحیح مسلم':'Sahih Muslim',
+    'سنن ابی داؤد':'Sunan Abi Dawud',
+    'جامع ترمذی':'Jami al-Tirmidhi',
+    'سنن نسائی':'Sunan al-Nasa’i',
+    'سنن ابن ماجہ':'Sunan Ibn Majah',
+    'مؤطا امام مالک':'Muwatta Imam Malik',
+    'مسند احمد':'Musnad Ahmad',
+    'آج کی آیت مبارکہ':'Today’s Quranic Verse',
+    'آج کی حدیث مبارکہ':'Today’s Hadith',
+    'آج کا اسلامک سٹیٹس':'Today’s Islamic Status',
+    'آج کا اسلامک سوال':'Today’s Islamic Question',
+    'آج کی اچھی بات':'Today’s Good Thought',
+    'مزید پڑھیں':'Read More',
+    'شیئر':'Share',
+    'ڈاؤن لوڈ':'Download',
+    'کاپی':'Copy',
+    'واٹس ایپ اسٹیٹس':'WhatsApp Status',
+    'پاکستان کا وقت:':'Pakistan Time:',
+    'اسلامی تاریخ:':'Hijri Date:',
+    'انگریزی تاریخ:':'Gregorian Date:',
+    'اسلامی تاریخ':'Hijri Date',
+    'انگریزی تاریخ':'Gregorian Date',
+    'نور الاسلام میں خوش آمدید':'Welcome to Noor-ul-Islam',
+    'آپ کو نور الاسلام کیسی لگی؟':'How do you like Noor-ul-Islam?',
+    'السلام علیکم ورحمۃ اللہ':'Peace and blessings of Allah be upon you',
+    'نور الاسلام میں آپ کا خیر مقدم ہے':'Welcome to Noor-ul-Islam'
+  };
+
+  const reverseTranslations = {};
+  Object.keys(translations).forEach(urdu=>{
+    reverseTranslations[translations[urdu]] = urdu;
+  });
+
+  function translateText(text, language){
+    const trimmed = text.trim();
+    if(!trimmed) return text;
+
+    const dictionary = language === 'en'
+      ? translations
+      : reverseTranslations;
+
+    if(!dictionary[trimmed]) return text;
+
+    return text.replace(trimmed, dictionary[trimmed]);
+  }
+
+  function translatePage(language){
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'en' ? 'ltr' : 'rtl';
+
+    document.querySelectorAll(
+      'body *:not(script):not(style):not(svg):not(path)'
+    ).forEach(element=>{
+      ['placeholder','title','aria-label'].forEach(attribute=>{
+        if(element.hasAttribute(attribute)){
+          const oldValue = element.getAttribute(attribute);
+          element.setAttribute(
+            attribute,
+            translateText(oldValue, language)
+          );
+        }
+      });
+    });
+
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT
+    );
+
+    let node;
+    while(node = walker.nextNode()){
+      if(node.parentElement.closest('script,style,svg')) continue;
+      node.nodeValue = translateText(node.nodeValue, language);
+    }
+
+    try{
+      localStorage.setItem('noorLanguage',language);
+    }catch(e){}
+  }
+
+  let savedLanguage = 'ur';
+  try{
+    savedLanguage = localStorage.getItem('noorLanguage') || 'ur';
+  }catch(e){}
+
+  languageSelect.value = savedLanguage;
+  translatePage(savedLanguage);
+
+  languageSelect.addEventListener('change',function(){
+    translatePage(this.value);
+  });
+})();
+// 35 🟧 END: اردو اور English زبان تبدیل کرنے کا نظام
+</script>
+<!-- 35 🟧 END -->
+
 </body>
 </html>
 <!-- 33 ⬛ END: مکمل HTML دستاویز -->
