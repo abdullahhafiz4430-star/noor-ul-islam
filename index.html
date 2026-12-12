@@ -1245,23 +1245,11 @@ function translateText(text, language){
 
   languageSelect.value = savedLanguage;
   translatePage(savedLanguage);
-const languageObserver = new MutationObserver(()=>{
-  if(languageSelect.value !== 'ur' && languageSelect.value !== 'en') return;
-  translatePage(languageSelect.value);
-});
-
-languageObserver.observe(document.body,{
-  childList:true,
-  subtree:true,
-  characterData:true
-});
   languageSelect.addEventListener('change',function(){
     translatePage(this.value);
   });
 })();
 // 35 🟧 END: اردو اور English زبان تبدیل کرنے کا نظام
-</script>
-<!-- 35 🟧 END -->
 
 </body>
 </html>
