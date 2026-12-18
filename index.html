@@ -1243,11 +1243,24 @@ function translateText(text, language){
     savedLanguage = localStorage.getItem('noorLanguage') || 'ur';
   }catch(e){}
 
+  window.noorSetLanguage = function(language){
+    if(language !== 'ur' && language !== 'en') return;
+
+    languageSelect.value = language;
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'en' ? 'ltr' : 'rtl';
+    document.body.dir = language === 'en' ? 'ltr' : 'rtl';
+
+    translatePage(language);
+  };
+
+  languageSelect.onchange = function(){
+    window.noorSetLanguage(this.value);
+  };
+
   languageSelect.value = savedLanguage;
-  translatePage(savedLanguage);
-  languageSelect.addEventListener('change',function(){
-    translatePage(this.value);
-  });
+  window.noorSetLanguage(savedLanguage);  
+
 })();
 // 35 🟧 END: اردو اور English زبان تبدیل کرنے کا نظام
 
