@@ -430,6 +430,33 @@ html[dir="ltr"] .noor-menu button{
 html[dir="ltr"] .noor-themes-page{
   direction:ltr;
 }
+/* 34.1 🟪 START: English میں تھیمز کے باکس درست کرنا */
+html[dir="ltr"] #noorThemePanel{
+  width:100%;
+  box-sizing:border-box;
+  direction:ltr;
+}
+
+html[dir="ltr"] #noorThemeChoices{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  width:100%;
+  gap:10px;
+  box-sizing:border-box;
+}
+
+html[dir="ltr"] #noorThemeChoices .noor-theme-card{
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+
+html[dir="ltr"] #noorThemeChoices .noor-theme-card button{
+  float:none !important;
+  width:100%;
+  box-sizing:border-box;
+}
+/* 34.1 🟪 END */
 
 /* 34 🟪 END: English میں ویب سائٹ کی سمت الٹنا */
 </style>
