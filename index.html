@@ -1319,6 +1319,66 @@ function translateText(text, language){
 </script>
 <!-- 35 🟧 END: اردو اور English زبان تبدیل کرنے کا نظام -->
 
+<script>
+/* 30 🟨 START: ہیڈر کے 30 خودکار سنہری رنگ */
+
+const noorHeaderColors = [
+  'linear-gradient(145deg,#033b2b,#08704b)',
+  'linear-gradient(145deg,#172b24,#315b43)',
+  'linear-gradient(145deg,#182b45,#315b70)',
+  'linear-gradient(145deg,#40251d,#80502e)',
+  'linear-gradient(145deg,#3b203b,#70466d)',
+  'linear-gradient(145deg,#123c45,#247b83)',
+  'linear-gradient(145deg,#4b2025,#873c42)',
+  'linear-gradient(145deg,#302044,#614276)',
+  'linear-gradient(145deg,#174334,#39745a)',
+  'linear-gradient(145deg,#172d48,#286b78)',
+  'linear-gradient(145deg,#3b3020,#78613a)',
+  'linear-gradient(145deg,#263b32,#52705b)',
+  'linear-gradient(145deg,#252442,#4b4c79)',
+  'linear-gradient(145deg,#492c20,#94613e)',
+  'linear-gradient(145deg,#3d2630,#814b5c)',
+  'linear-gradient(145deg,#173c39,#397a70)',
+  'linear-gradient(145deg,#3b2525,#754747)',
+  'linear-gradient(145deg,#292b30,#555b63)',
+  'linear-gradient(145deg,#263d4d,#47758b)',
+  'linear-gradient(145deg,#3b3028,#80694e)',
+  'linear-gradient(145deg,#153c35,#356c57)',
+  'linear-gradient(145deg,#352b4a,#69577e)',
+  'linear-gradient(145deg,#472b20,#9a623c)',
+  'linear-gradient(145deg,#203d48,#3e7180)',
+  'linear-gradient(145deg,#40283b,#81536b)',
+  'linear-gradient(145deg,#293d28,#607344)',
+  'linear-gradient(145deg,#263044,#4b5d7a)',
+  'linear-gradient(145deg,#49352a,#8b7052)',
+  'linear-gradient(145deg,#173e40,#367b78)',
+  'linear-gradient(145deg,#15352d,#a17a37)'
+];
+
+const noorHeader = document.querySelector('header');
+
+if (noorHeader) {
+  let colorNumber = Number(
+    localStorage.getItem('noorHeaderColorNumber')
+  ) || 0;
+
+  colorNumber = colorNumber % noorHeaderColors.length;
+
+  noorHeader.style.setProperty(
+    '--noor-header-color',
+    noorHeaderColors[colorNumber]
+  );
+
+  localStorage.setItem(
+    'noorHeaderColorNumber',
+    (colorNumber + 1) % noorHeaderColors.length
+  );
+}
+
+/* 30 🟨 END */
+
+</script>
+
 </body>
 </html>
 <!-- 33 ⬛ END: مکمل HTML دستاویز -->
