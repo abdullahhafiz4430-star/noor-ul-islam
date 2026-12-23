@@ -1374,6 +1374,166 @@ if (noorHeader) {
 
 </script>
 
+
+<!-- 36 🟩 START: نور الاسلام کا اپنا قرآن مجید -->
+
+<style>
+.noor-quran-reader {
+  direction: rtl;
+  background: #fbf7e9;
+  color: #193c2e;
+  padding: 15px;
+  margin: 12px;
+  border: 2px solid #d6b45f;
+  border-radius: 15px;
+  text-align: center;
+}
+.noor-quran-reader h2 {
+  color: #07543b;
+}
+.noor-quran-reader h3 {
+  background: #07543b;
+  color: #fff;
+  padding: 10px;
+  border-radius: 9px;
+}
+.noor-quran-reader .surah-text {
+  font-size: 25px;
+  line-height: 2.3;
+  text-align: justify;
+  padding: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #d6b45f;
+}
+.noor-quran-reader button {
+  background: #064b35;
+  color: white;
+  border: 1px solid #d6b45f;
+  padding: 11px 20px;
+  border-radius: 9px;
+}
+.noor-quran-reader .ayah-number {
+  color: #07543b;
+  white-space: nowrap;
+}
+</style>
+
+<script>
+(function () {
+  let reader = null;
+  let quranLoaded = false;
+
+  document.querySelectorAll('.quran-option').forEach(function(box) {
+    box.addEventListener('click', function() {
+      document.querySelectorAll('.page').forEach(function(p) {
+        p.classList.remove('active');
+      });
+
+      if (!reader) {
+        reader = document.createElement('section');
+        reader.id = 'noorOwnQuran';
+        reader.className = 'page active';
+
+        reader.innerHTML = `
+          <div class="noor-quran-reader">
+            <h2>قرآن مجید</h2>
+            <p id="quranStatus">قرآن مجید کھولا جا رہا ہے...</p>
+            <div id="quranAyat"></div>
+            <p>قرآنی متن کا ماخذ:
+              <a href="https://tanzil.net" target="_blank">Tanzil.net</a>
+            </p>
+            <button type="button" onclick="noorQuranReaderBack()">
+              واپس جائیں
+            </button>
+          </div>
+        `;
+
+        document.body.appendChild(reader);
+      } else {
+        reader.classList.add('active');
+      }
+
+      window.scrollTo(0, 0);
+
+      if (!quranLoaded) {
+        loadNoorQuran();
+      }
+    });
+  });
+
+  async function loadNoorQuran() {
+    try {
+      const response = await fetch('./quran-uthmani.txt');
+
+      if (!response.ok) {
+        throw new Error('Quran file not found');
+      }
+
+      const content = await response.text();
+      const lines = content.trim().split(/\r?\n/);
+      const area = document.getElementById('quranAyat');
+      const groups = {};
+
+      lines.forEach(function(line) {
+        const parts = line.split('|');
+
+        if (parts.length < 3) return;
+
+        const surah = parts[0];
+        const ayah = parts[1];
+        const arabic = parts.slice(2).join('|');
+
+        if (!groups[surah]) {
+          groups[surah] = [];
+        }
+
+        groups[surah].push({ ayah: ayah, text: arabic });
+      });
+
+      Object.keys(groups).forEach(function(surah) {
+        const heading = document.createElement('h3');
+        heading.textContent = 'سورۃ نمبر ' + surah;
+        area.appendChild(heading);
+
+        const paragraph = document.createElement('div');
+        paragraph.className = 'surah-text';
+
+        groups[surah].forEach(function(item) {
+          const span = document.createElement('span');
+          span.textContent = item.text + ' ۞ ';
+          paragraph.appendChild(span);
+
+          const number = document.createElement('span');
+          number.className = 'ayah-number';
+          number.textContent = '(' + item.ayah + ') ';
+          paragraph.appendChild(number);
+        });
+
+        area.appendChild(paragraph);
+      });
+
+      document.getElementById('quranStatus').textContent =
+        'الحمدللہ! قرآن مجید کا متن کھل گیا ہے۔';
+
+      quranLoaded = true;
+
+    } catch(error) {
+      document.getElementById('quranStatus').textContent =
+        'قرآن کی فائل نہیں کھل سکی۔ فائل کا نام اور لنک چیک کریں۔';
+    }
+  }
+})();
+
+function noorQuranReaderBack() {
+  document.getElementById('noorOwnQuran').classList.remove('active');
+  document.querySelector('[data-page="quran-options"]').classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+
+<!-- 36 🟩 END: نور الاسلام کا اپنا قرآن مجید -->
+
+
 </body>
 </html>
 <!-- 33 ⬛ END: مکمل HTML دستاویز -->
